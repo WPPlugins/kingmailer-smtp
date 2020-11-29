@@ -1,6 +1,9 @@
 Changelog
 =========
 
+0.3.01 (2020-11-29):
+* Add language file
+
 0.3.0 (2020-11-28):
 * Add SMTP functionality
 
