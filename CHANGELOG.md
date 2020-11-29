@@ -1,6 +1,9 @@
 Changelog
 =========
 
+0.3.02 (2020-11-29):
+* Updated text domain
+
 0.3.01 (2020-11-29):
 * Add language file
 
