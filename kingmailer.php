@@ -4,7 +4,7 @@
 	 * Plugin Name:  Kingmailer SMTP
 	 * Plugin URI:   https://wordpress.org/plugins/kingmailer-smtp/
 	 * Description:  The #1 Mailgun alternative build for sending transactional emails. $5 p/mo. Try for free. SMTP server works perfect with WooCommerce, bbPress, GravityForms etc. Easy install, simple interface.
-	 * Version:      0.3.03
+	 * Version:      0.3.04
 	 * Requires at least: 3.3
 	 * Author:       Kingmailer
 	 * Author URI:   https://kingmailer.co
@@ -222,7 +222,7 @@
 		 */
 		public function deactivate_and_die($file)
 		{
-			load_plugin_textdomain('kingmailer', false, 'kingmailer/languages');
+			load_plugin_textdomain('kingmailer-smtp', false, 'kingmailer/languages');
 			$message = sprintf(__('Kingmailer has been automatically deactivated because the file <strong>%s</strong> is missing. Please reinstall the plugin and reactivate.'),
 				$file);
 			if (!function_exists('deactivate_plugins')):
