@@ -4,8 +4,8 @@ Kingmailer WordPress SMTP
 Contributors: kingmailer, chandersbs, krishnamoniz
 Tags: wordpress smtp, mailgun smtp, sendgrid smtp, gmail smtp, smtp, kingmailer
 Requires at least: 3.3
-Tested up to: 5.6
-Stable tag: 0.3.08
+Tested up to: 5.8
+Stable tag: 0.3.09
 License: GPLv2 or later
 
 Improve your WordPress SMTP: send emails to users' inbox using Kingmailer WordPress SMTP plugin.
@@ -21,9 +21,9 @@ Kingmailer's mission is **affordable SMTP for Everyone**. We are working day and
 Kingmailer WordPress SMTP plugin contains the important settings fields to manage your SMTP. You will need to add/verify your domain first in your Kingmailer-account.
 
 #### AFFORDABLE PRICING
-While you can use our service for free, upgrades only cost **$7 p/month**. This will help you save a lot in monthly costs and at the same time help you deliver your emails to users' inbox. We also accept Bitcoin.
+While you can use our service for free, upgrades only cost **$5 p/month**. This will help you save a lot in monthly costs and at the same time help you deliver your emails to users' inbox. We also accept Bitcoin.
 
-Kingmailer WordPress SMTP is a [Mailgun alternative](https://kingmailer.co/) and the most trusted email delivery platform by developers, webmasters, small business and startup owners.
+Kingmailer WordPress SMTP is the most trusted email delivery platform by developers, webmasters, small business and startup owners. [Mailgun Alternative](https://kingmailer.co/)
 
 #### TAKING CARE OF YOUR WORDPRESS SMTP
 Kingmailer is packed full of features, designed for you to see all your email traffic, inbound and outbound email traffic. By going into your Kingmailer account you get access to all sorts of information. Some features are:
@@ -183,6 +183,9 @@ Feel free to send us an email wordpress@kingmailer.co or start a topic in the su
 
 
 == Changelog ==
+
+0.3.09 (2021-07-31)
+* Tested with new WP version
 
 0.3.08 (2021-02-06)
 * Attachment fix
