@@ -5,7 +5,7 @@ Contributors: kingmailer, chandersbs, krishnamoniz
 Tags: wordpress smtp, mailgun smtp, sendgrid smtp, gmail smtp, smtp, kingmailer
 Requires at least: 3.3
 Tested up to: 6.0
-Stable tag: 0.3.10
+Stable tag: 0.3.11
 License: GPLv2 or later
 
 Improve your WordPress SMTP: send emails to users' inbox using Kingmailer WordPress SMTP plugin.
@@ -21,9 +21,9 @@ Kingmailer's mission is **affordable SMTP for Everyone**. We are working day and
 Kingmailer WordPress SMTP plugin contains the important settings fields to manage your SMTP. You will need to add/verify your domain first in your Kingmailer-account.
 
 #### AFFORDABLE PRICING
-While you can use our service for free, upgrades only cost **$5 p/month**. This will help you save a lot in monthly costs and at the same time help you deliver your emails to users' inbox. We also accept Bitcoin.
+While you can use our service for free. This will help you save a lot in monthly costs and at the same time help you deliver your emails to users' inbox. You can [Buy SMTP with Bitcoin](https://kingmailer.co/).
 
-Kingmailer WordPress SMTP is the most trusted email delivery platform by developers, webmasters, small business and startup owners. [Mailgun Alternative](https://kingmailer.co/)
+Kingmailer WordPress SMTP is the most trusted email delivery platform by developers, webmasters, small business and startup owners.
 
 #### TAKING CARE OF YOUR WORDPRESS SMTP
 Kingmailer is packed full of features, designed for you to see all your email traffic, inbound and outbound email traffic. By going into your Kingmailer account you get access to all sorts of information. Some features are:

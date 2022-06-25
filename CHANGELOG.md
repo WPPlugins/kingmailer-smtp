@@ -1,5 +1,7 @@
 Changelog
 =========
+0.3.11 (2022-06-25)
+* Updated description
 
 0.3.10 (2022-06-12)
 * Tested with new WP version
