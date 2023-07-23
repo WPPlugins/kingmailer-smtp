@@ -4,11 +4,11 @@ Kingmailer WordPress SMTP
 Contributors: kingmailer, chandersbs, krishnamoniz
 Tags: wordpress smtp, mailgun smtp, sendgrid smtp, gmail smtp, smtp, kingmailer
 Requires at least: 3.3
-Tested up to: 6.0
-Stable tag: 0.3.11
+Tested up to: 6.2.2
+Stable tag: 0.3.12
 License: GPLv2 or later
 
-Improve your WordPress SMTP: send emails to users' inbox using Kingmailer WordPress SMTP plugin.
+SMTP for sending user registration emails, order emails, contact form emails.
 
 == Description ==
 

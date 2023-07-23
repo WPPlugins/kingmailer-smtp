@@ -4,7 +4,7 @@
 	 * Plugin Name:  Kingmailer SMTP
 	 * Plugin URI:   https://wordpress.org/plugins/kingmailer-smtp/
 	 * Description:  Buy SMTP with Bitcoin. Build for WooCommerce and WordPress. Try for free.
-	 * Version:      0.3.11
+	 * Version:      0.3.12
 	 * Requires at least: 3.3
 	 * Author:       Kingmailer
 	 * Author URI:   https://kingmailer.co
