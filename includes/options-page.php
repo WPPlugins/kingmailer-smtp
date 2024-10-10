@@ -28,7 +28,7 @@
 
 	<p>
 		<?php
-			$url = 'https://kingmailer.co/';
+			$url = 'https://kingsmtp.com/';
 			$link = sprintf(
 				wp_kses(
 					__('A <a href="%1$s" target="%2$s">Kingmailer</a> account is required to use this plugin and the Kingmailer service.', 'kingmailer-smtp'),
@@ -62,7 +62,7 @@
 						<?php
 							$link = sprintf(
 								wp_kses(
-									__('The domain you have added in your Kingmailer-account. Visit <a href="%1$s" target="%2$s">Kingmailer.co</a> to sign up for an account.', 'kingmailer-smtp'),
+									__('The domain you have added in your Kingmailer-account. Visit <a href="%1$s" target="%2$s">kingsmtp.com</a> to sign up for an account.', 'kingmailer-smtp'),
 									array('a' => array(
 											'href' => array(),
 											'target' => array()

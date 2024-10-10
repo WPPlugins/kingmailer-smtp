@@ -1,5 +1,8 @@
 Changelog
 =========
+0.3.14 (2024-10-10)
+* Change to kingsmtp.com
+
 0.3.13 (2024-06-22)
 * Updated description
 

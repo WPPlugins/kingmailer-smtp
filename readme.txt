@@ -4,8 +4,8 @@ Kingmailer WordPress SMTP
 Contributors: kingmailer, chandersbs, krishnamoniz
 Tags: wordpress smtp, mailgun smtp, sendgrid smtp, gmail smtp, smtp, kingmailer
 Requires at least: 3.3
-Tested up to: 6.5.4
-Stable tag: 0.3.13
+Tested up to: 6.6.2
+Stable tag: 0.3.14
 License: GPLv2 or later
 
 SMTP for sending user registration emails, order emails, contact form emails.
@@ -21,7 +21,7 @@ Kingmailer's mission is **affordable SMTP for Everyone**. We are working day and
 Kingmailer WordPress SMTP plugin contains the important settings fields to manage your SMTP. You will need to add/verify your domain first in your Kingmailer-account.
 
 #### AFFORDABLE PRICING
-While you can use our service for free. This will help you save a lot in monthly costs and at the same time help you deliver your emails to users' inbox. You can [Buy SMTP with Bitcoin](https://kingmailer.co/).
+While you can use our service for free. This will help you save a lot in monthly costs and at the same time help you deliver your emails to users' inbox. You can [Buy SMTP with Bitcoin](https://kingsmtp.com/).
 
 Kingmailer WordPress SMTP is the most trusted email delivery platform by developers, webmasters, small business and startup owners.
 
@@ -116,7 +116,7 @@ Yes.
 
 = How or where do I get a Kingmailer account? =
 
-1. Visit [Kingmailer.co](https://Kingmailer.co) click on sign up.
+1. Visit [Kingsmtp.com](https://kingsmtp.com) click on sign up.
 1. Click on the link in the activation email to activate your account
 1. You now have a Kingmailer-account.
 
@@ -175,7 +175,7 @@ Plain text alternatives are for mail clients that cannot process HTML. As such, 
 
 = How do I get support? =
 
-Feel free to send us an email wordpress@kingmailer.co or start a topic in the support forum.
+Feel free to send us an email wordpress@kingsmtp.com or start a topic in the support forum.
 
 == Screenshots ==
 
