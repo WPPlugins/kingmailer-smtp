@@ -101,8 +101,11 @@ class APIMailer {
 
 		// Make sure we have a valid URL and api key to for this instance to be useful.
 		if ( empty($this->options['api_key']) ) {
-		// if ( empty($this->options['api_host']) || empty($this->options['api_key']) ) {
 			return;
+		}
+
+		if ( !empty($this->options['api_host']) ) {
+			$this->url = 'https://' . $this->options['api_host'] . '/api/v1/send/message';
 		}
 
 		// Now we can copy the values from PHPMailer to our API mailer

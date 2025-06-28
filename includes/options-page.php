@@ -24,14 +24,14 @@
 <div class="wrap">
 	<div id="icon-options-general" class="icon32"><br/></div>
 
-	<h2><?php _e('Kingmailer', 'kingmailer-smtp'); ?></h2>
+	<h2><?php _e('KingSMTP (formerly known as Kingmailer)', 'kingmailer-smtp'); ?></h2>
 
 	<p>
 		<?php
 			$url = 'https://kingsmtp.com/';
 			$link = sprintf(
 				wp_kses(
-					__('A <a href="%1$s" target="%2$s">Kingmailer</a> account is required to use this plugin and the Kingmailer service.', 'kingmailer-smtp'),
+					__('A <a href="%1$s" target="%2$s">KingSMTP</a> or a Postal installation account, is required to use this plugin.', 'kingmailer-smtp'),
 					array('a' => array(
 							'href' => array(),
 							'target' => array()
@@ -62,7 +62,7 @@
 						<?php
 							$link = sprintf(
 								wp_kses(
-									__('The domain you have added in your Kingmailer-account. Visit <a href="%1$s" target="%2$s">kingsmtp.com</a> to sign up for an account.', 'kingmailer-smtp'),
+									__('The domain you have added in your KingSMTP-account. Visit <a href="%1$s" target="%2$s">kingsmtp.com</a> to sign up for an account.', 'kingmailer-smtp'),
 									array('a' => array(
 											'href' => array(),
 											'target' => array()
@@ -105,7 +105,7 @@
 					/>
 					<p class="description">
 						<?php
-							_e('The &lt;info@example.com&gt; part of the sender information. This address will appear as the `From` address on sent mail. <strong>It is recommended that the @mydomain portion matches your Kingmailer sending domain.</strong>', 'kingmailer-smtp');
+							_e('The &lt;info@example.com&gt; part of the sender information. This address will appear as the `From` address on sent mail. <strong>It is recommended that the @mydomain portion matches your KingSMTP sending domain.</strong>', 'kingmailer-smtp');
 						?>
 					</p>
 				</td>
@@ -153,10 +153,9 @@
 						   name="kingmailer-smtp[api_host]"
 						   value="<?php esc_attr_e($this->get_option('api_host')); ?>"
 						   placeholder="kingmailer.org"
-						   readonly
 					/>
 					<p class="description">
-						<?php _e('Your Kingmailer API-host. Fixed at "kingmailer.org"', 'kingmailer-smtp'); ?>
+						<?php _e('Your KingSMTP or Postal API-host. Default at "kingmailer.org"', 'kingmailer-smtp'); ?>
 					</p>
 				</td>
 			</tr>
@@ -170,7 +169,7 @@
 						   placeholder="ur7keAGRjYB3W5NfKQEm563Z"
 					/>
 					<p class="description">
-						<?php _e('Your Kingmailer API key. Create an API by visiting the credentials section in your Kingmailer-account.', 'kingmailer-smtp'); ?>
+						<?php _e('Your KingSMTP API key. Create an API by visiting the credentials section in your KingSMTP-account or Postal installation account.', 'kingmailer-smtp'); ?>
 					</p>
 				</td>
 			</tr>
@@ -183,10 +182,9 @@
 						   name="kingmailer-smtp[host]"
 						   value="<?php esc_attr_e($this->get_option('host')); ?>"
 						   placeholder="kingmailer.org"
-						   readonly
 					/>
 					<p class="description">
-						<?php _e('Your Kingmailer SMTP-host. Fixed at "kingmailer.org"', 'kingmailer-smtp'); ?>
+						<?php _e('Your KingSMTP SMTP-host. Default at "kingmailer.org"', 'kingmailer-smtp'); ?>
 						<br />
 						<?php _e('Only valid for use with SMTP.', 'kingmailer-smtp'); ?>
 					</p>
@@ -203,7 +201,7 @@
 						   placeholder="postmaster"
 					/>
 					<p class="description">
-						<?php _e('Your Kingmailer SMTP username.', 'kingmailer-smtp'); ?>
+						<?php _e('Your KingSMTP SMTP username.', 'kingmailer-smtp'); ?>
 						<br />
 						<?php _e('Only valid for use with SMTP.', 'kingmailer-smtp'); ?>
 					</p>
@@ -220,7 +218,7 @@
 						   placeholder="my-password"
 					/>
 					<p class="description">
-						<?php _e('Your Kingmailer SMTP password that goes with the above username.', 'kingmailer-smtp'); ?>
+						<?php _e('Your KingSMTP SMTP password that goes with the above username.', 'kingmailer-smtp'); ?>
 						<br />
 						<?php _e('Only valid for use with SMTP.', 'kingmailer-smtp'); ?>
 					</p>
@@ -237,7 +235,7 @@
 						   placeholder="587"
 					/>
 					<p class="description">
-						<?php _e('Specify which port to use for SMTP mailing. Kingmailer only allows for standard SMTP ports (25, 465, and 587). Defaults to "587"', 'kingmailer-smtp'); ?>
+						<?php _e('Specify which port to use for SMTP mailing. KingSMTP only allows for standard SMTP ports (25, 465, and 587). Defaults to "587"', 'kingmailer-smtp'); ?>
 						<br />
 						<?php _e('Only valid for use with SMTP.', 'kingmailer-smtp'); ?>
 					</p>

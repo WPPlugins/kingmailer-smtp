@@ -1,5 +1,9 @@
 Changelog
 =========
+0.3.15 (2025-05-31)
+* Allow users to set the API host
+* Tested with new WP version
+
 0.3.14 (2024-10-10)
 * Change to kingsmtp.com
 
