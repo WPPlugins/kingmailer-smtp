@@ -1,59 +1,89 @@
+jQuery(document).ready(function ($) {
+    var ajax = (typeof kingmailerco_smtp_admin_js_ajax !== 'undefined') ? kingmailerco_smtp_admin_js_ajax : {};
 
-// Show or hide SMTP/API options
-var kingmailerApiOrNot = function () {
-
-    if (jQuery('#kingmailer-api').val() != 0) {
-        jQuery('.kingmailer-smtp').hide()
-        jQuery('.kingmailer-api').show()
-    } else {
-        jQuery('.kingmailer-api').hide()
-        jQuery('.kingmailer-smtp').show()
-    }   
-};
-
-// Keep track of the form status
-var formModified = false;
-
-jQuery().ready(function () {
-    
-    kingmailerApiOrNot()
-    jQuery('#kingmailer-api').change(function () { kingmailerApiOrNot() });
-    
-    // Send a test mail
-    jQuery('#kingmailer-test').click(function (e) {
+    // Test email
+    $('#kingmailer-test').on('click', function (e) {
         e.preventDefault();
+        var $btn = $(this);
+        var $result = $('#km-test-result');
+        var to = $('#km-test-email').val() || '';
 
-        // Give the user a validation message
-        if (formModified) {
-            var doTest = confirm(kingmailerco_smtp_admin_js_i18n.test_confirmation);
-            if (!doTest) {
-                return false
-            }
-        }
+        $btn.prop('disabled', true).text('Sending...');
+        $result.hide();
 
-        // Print testing message to screen
-        jQuery(this).val(kingmailerco_smtp_admin_js_i18n.test_testing)        
-        jQuery('#kingmailer-test-result').text('')
-
-        // Send Ajax request to the server
-        jQuery.get(
-            kingmailerco_smtp_admin_js_ajax.ajax_url,
-            {
-                action: 'kingmailer-test',
-                _wpnonce: kingmailerco_smtp_admin_js_ajax.ajax_nonce
-            }
-        ).complete(function () {
-            jQuery('#kingmailer-test').val(kingmailerco_smtp_admin_js_i18n.test_send_mail)
-        }).success(function (data) {
-            alert(kingmailerco_smtp_admin_js_i18n.test_sent_using + ' ' +  data.method + ' - ' + data.message)
-        }).error(function () {
-            alert(kingmailerco_smtp_admin_js_i18n.test_mail_failed)
+        $.post(ajax.ajax_url, {
+            action: 'kingmailer-test',
+            _wpnonce: ajax.ajax_nonce,
+            to: to
+        }, function (response) {
+            $btn.prop('disabled', false).text('Send Test Email');
+            var ok = response.success;
+            $result
+                .css({
+                    background: ok ? '#eafaf1' : '#fdf2f2',
+                    border: '1px solid ' + (ok ? '#27ae60' : '#c0392b'),
+                    color: ok ? '#1e8449' : '#922b21'
+                })
+                .text(response.message)
+                .show();
+        }, 'json').fail(function () {
+            $btn.prop('disabled', false).text('Send Test Email');
+            $result.css({ background: '#fdf2f2', border: '1px solid #c0392b', color: '#922b21' })
+                .text('Request failed. Check your browser console.').show();
         });
-
     });
 
-    // Keep track of form changes
-    jQuery('#kingmailer-form').change(function () {
-        formModified = true
-    })
+    // Resend email from log
+    $(document).on('click', '.km-resend', function () {
+        var $btn = $(this);
+        var id = $btn.data('id');
+        $btn.prop('disabled', true).text('Sending...');
+
+        $.post(ajax.ajax_url, {
+            action: 'kingmailer-log-resend',
+            _wpnonce: ajax.ajax_nonce,
+            id: id
+        }, function (response) {
+            $btn.prop('disabled', false).text('Resend');
+            alert(response.message || (response.success ? 'Resent!' : 'Failed.'));
+        }, 'json');
+    });
+
+    // Delete single log entry
+    $(document).on('click', '.km-delete-log', function () {
+        if (!confirm('Delete this log entry?')) return;
+        var $btn = $(this);
+        var id = $btn.data('id');
+        var $row = $btn.closest('tr');
+
+        $.post(ajax.ajax_url, {
+            action: 'kingmailer-log-delete',
+            _wpnonce: ajax.ajax_nonce,
+            id: id
+        }, function (response) {
+            if (response.success) $row.fadeOut(200, function () { $(this).remove(); });
+        }, 'json');
+    });
+
+    // SMTP presets
+    $(document).on('click', '.km-smtp-preset', function () {
+        var $btn = $(this);
+        $('#km-smtp-host').val($btn.data('host'));
+        $('#km-smtp-port').val($btn.data('port'));
+        $('#km-smtp-encryption').val($btn.data('encryption'));
+    });
+
+    // Clear all logs
+    $('#km-clear-log').on('click', function (e) {
+        e.preventDefault();
+        if (!confirm('Delete all log entries? This cannot be undone.')) return;
+
+        $.post(ajax.ajax_url, {
+            action: 'kingmailer-log-delete',
+            _wpnonce: ajax.ajax_nonce,
+            id: -1
+        }, function (response) {
+            if (response.success) location.reload();
+        }, 'json');
+    });
 });

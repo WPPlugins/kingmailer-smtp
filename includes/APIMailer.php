@@ -479,12 +479,10 @@ class APIMailer {
 	 */
 	protected function get_remote_post_params() {
 
-		$timeout = (int) ini_get( 'max_execution_time' );
-
 		return apply_filters(
 			'kingmailer_apimailer_get_remote_post_params',
 			array(
-				'timeout'     => $timeout ? $timeout : 30,
+				'timeout'     => 10,
 				'httpversion' => '1.1',
 				'blocking'    => true,
 				'method'      => 'POST',

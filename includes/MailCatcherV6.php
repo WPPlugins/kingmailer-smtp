@@ -66,67 +66,47 @@ class MailCatcherV6 extends \PHPMailer\PHPMailer\PHPMailer implements MailCatche
 	 * @return bool
 	 */
 	public function send() { // phpcs:ignore
-	
-		// Get the plugin options. These specify the mailer type
-		$options = get_option('kingmailer-smtp');
 
-		// TODO: test if adding an XMailer will improve the chances of something not being labelled spam
-		// Define a custom header, that will be used to identify the plugin and the mailer.
-		// $this->XMailer = 'Kingmailer ' . KINGMAILERCO_SMTP_PLUGIN_VER;
+		do_action( 'kingmailer_smtp_pre_send_before', $this );
 
-		// Use the default PHPMailer if the user specified SMTP
-		if (! (bool) $options['use_api']) {
-			try {
-				// Allow to hook early to catch any early failed emails.
-				do_action( 'kingmailer_smtp_pre_send_before', $this );
-
-				// Prepare all the headers.
-				if ( ! $this->preSend() ) {
-					return false;
-				}
-
-				// Allow to hook after all the preparation before the actual sending.
-				do_action( 'kingmailer_smtp_send_before', $this );
-
-				// Send the actual mail
-				return $this->postSend();
-
-			} catch ( \PHPMailer\PHPMailer\Exception $e ) {
-				// Clear the mail header and throw an error if found
-				$this->mailHeader = ''; // phpcs:ignore
-				$this->setError( $e->getMessage() );
-				if ( $this->exceptions ) {
-					throw $e;
-				}
-				return false;
-			}
-		}
-
-		// We need this so that the \PHPMailer class will correctly prepare all the headers.
-		$this->Mailer = 'mail';  // phpcs:ignore
-
-		// Prepare everything (including the message) for sending.
 		if ( ! $this->preSend() ) {
 			return false;
 		}
 
-		// Get the api_mailer  
-		$api_mailer = new APIMailer( $this );
+		do_action( 'kingmailer_smtp_send_before', $this );
 
-		if ( ! $api_mailer ) {
-			return false;
+		global $kingmailer;
+		$provider = $kingmailer ? $kingmailer->get_provider() : null;
+		$slug     = $kingmailer ? $kingmailer->get_provider_slug() : 'kingsmtp';
+
+		$is_sent = false;
+		$error   = '';
+
+		try {
+			if ( $slug === 'smtp' ) {
+				// PHPMailer handles SMTP natively via phpmailer_init hook
+				$is_sent = $this->postSend();
+			} elseif ( $provider ) {
+				// API-based provider (KingSMTP, Mailgun, SendGrid, etc.)
+				$this->Mailer = 'mail'; // phpcs:ignore
+				$is_sent = $provider->send( $this );
+			}
+		} catch ( \PHPMailer\PHPMailer\Exception $e ) {
+			$this->mailHeader = ''; // phpcs:ignore
+			$this->setError( $e->getMessage() );
+			$error = $e->getMessage();
+			if ( $this->exceptions ) throw $e;
 		}
-		
-		/*
-		 * Send the actual email.
-		 * We reuse everything, that was preprocessed for usage in PHPMailer.
-		 */
-		$api_mailer->send();
 
-		$is_sent = $api_mailer->is_email_sent();
+		// Skip log and alert for alert emails (loop prevention)
+		if ( ! apply_filters( 'kingmailer_skip_log', false ) ) {
+			kingmailer_log_email( $this, $is_sent, $error );
+			if ( ! $is_sent ) {
+				kingmailer_send_failure_alert( $this );
+			}
+		}
 
-		// Allow to perform any actions with the data.
-		do_action( 'kingmailer_smtp_send_after', $api_mailer, $this );
+		do_action( 'kingmailer_smtp_send_after', $this, $is_sent );
 
 		return $is_sent;
 	}

@@ -1,10 +1,10 @@
 <?php
 
 	/**
-	 * Plugin Name:  Kingmailer SMTP
+	 * Plugin Name:  King SMTP - Email Log & Delivery
 	 * Plugin URI:   https://wordpress.org/plugins/kingmailer-smtp/
-	 * Description:  Buy SMTP with Bitcoin. Build for WooCommerce and WordPress. Try for free.
-	 * Version:      0.3.15
+	 * Description:  Send WordPress emails via any SMTP provider. Free email logging, delivery alerts, and test tools. KingSMTP recommended.
+	 * Version:      0.4.0
 	 * Requires at least: 3.3
 	 * Author:       Kingmailer
 	 * Author URI:   https://kingsmtp.com
@@ -57,11 +57,47 @@
 			$this->plugin_file = __FILE__;
 			$this->plugin_basename = plugin_basename($this->plugin_file);
 
-
 			// Redefine PHPMailer.
 			add_action( 'plugins_loaded', [ $this, 'replace_phpmailer' ] );
 			add_action( 'phpmailer_init', [ $this, 'phpmailer_init' ]  );
+		}
 
+		/**
+		 * Get the active provider slug.
+		 * Falls back to 'kingsmtp' if use_api=1, 'smtp' if use_api=0 (backwards compat).
+		 */
+		public function get_provider_slug() {
+			$options  = get_option('kingmailer-smtp', array());
+			$provider = isset($options['provider']) ? $options['provider'] : '';
+
+			if ( $provider ) return $provider;
+
+			// Backwards compatibility with old use_api setting
+			return ( isset($options['use_api']) && $options['use_api'] === '0' ) ? 'smtp' : 'kingsmtp';
+		}
+
+		/**
+		 * Load and return the active provider instance.
+		 */
+		public function get_provider() {
+			$slug = $this->get_provider_slug();
+			$map  = array(
+				'kingsmtp' => 'KingSMTP',
+				'smtp'     => 'SMTP',
+				'mailgun'  => 'Mailgun',
+				'sendgrid' => 'SendGrid',
+				'brevo'    => 'Brevo',
+			);
+
+			if ( ! isset($map[$slug]) ) $slug = 'kingsmtp';
+
+			$class_file = dirname(__FILE__) . '/includes/providers/' . $map[$slug] . '.php';
+			if ( file_exists($class_file) ) {
+				require_once $class_file;
+			}
+
+			$class = '\\Kingmailer\\Providers\\' . $map[$slug];
+			return class_exists($class) ? new $class() : null;
 		}
 
 		/**
@@ -181,32 +217,29 @@
 		{
 			$options = get_option('kingmailer-smtp');
 
-			$from = $options['from-address'];
-			$fromName = $options['from-name'];
+			$from = isset($options['from-address']) ? $options['from-address'] : '';
+			$fromName = isset($options['from-name']) ? $options['from-name'] : '';
 
 			// Set the sender name and e-mail
-			if(!empty($from) && (bool) $options['override-from']){
+			if(!empty($from) && !empty($options['override-from']) && (bool) $options['override-from']){
 				$phpmailer->SetFrom($from, $fromName);
 			}
 
-			$host = (defined('KINGMAILER_HOST') && KINGMAILER_HOST) ? KINGMAILER_HOST : $options['host'];
-			$secure = (defined('KINGMAILER_SECURE') && KINGMAILER_SECURE) ? KINGMAILER_SECURE : $options['secure'];
-			$username = (defined('KINGMAILER_USERNAME') && KINGMAILER_USERNAME) ? KINGMAILER_USERNAME : $options['username'];
-			$password = (defined('KINGMAILER_PASSWORD') && KINGMAILER_PASSWORD) ? KINGMAILER_PASSWORD : $options['password'];
-			$smtp_port = $options['smtp_port'];
-	
-			if( ! (bool) $options['use_api'])
-			{
+			// Configure PHPMailer for SMTP provider
+			if ( $this->get_provider_slug() === 'smtp' ) {
+				$host       = isset($options['smtp_host']) ? $options['smtp_host'] : '';
+				$port       = isset($options['smtp_port']) ? $options['smtp_port'] : '587';
+				$username   = (defined('KINGMAILER_USERNAME') && KINGMAILER_USERNAME) ? KINGMAILER_USERNAME : (isset($options['username']) ? $options['username'] : '');
+				$password   = (defined('KINGMAILER_PASSWORD') && KINGMAILER_PASSWORD) ? KINGMAILER_PASSWORD : (isset($options['password']) ? $options['password'] : '');
+				$encryption = isset($options['smtp_encryption']) ? $options['smtp_encryption'] : 'tls';
 
-				$phpmailer->isSMTP();     
-				$phpmailer->Host = (bool) $host ? $host : 'kingmailer.org';
-				$phpmailer->Port = $smtp_port ;
-				$phpmailer->Username = $username;
-				$phpmailer->Password = $password;
-
-				// Authentication required for kingmailer (we ignore the secure flag and always set it to TLS)
-				$phpmailer->SMTPAuth = true; // Ask it to use authenticate using the Username and Password properties
-				$phpmailer->SMTPSecure = 'tls';
+				$phpmailer->isSMTP();
+				$phpmailer->Host       = $host;
+				$phpmailer->Port       = (int) $port;
+				$phpmailer->Username   = $username;
+				$phpmailer->Password   = $password;
+				$phpmailer->SMTPAuth   = !empty($username);
+				$phpmailer->SMTPSecure = ( $encryption === 'ssl' ) ? 'ssl' : ( ( $encryption === 'none' ) ? '' : 'tls' );
 			}
 		}
 
@@ -297,7 +330,7 @@
 
 
 if ( ! defined( 'KINGMAILERCO_SMTP_PLUGIN_VER' ) ) {
-	define( 'KINGMAILERCO_SMTP_PLUGIN_VER', '0.2' );
+	define( 'KINGMAILERCO_SMTP_PLUGIN_VER', '0.4.0' );
 }
 
 $kingmailer = new Kingmailer();
@@ -313,8 +346,60 @@ if (is_admin()){
 
 
 /**
- * 
- * Temporary function to for error checking
+ * Log an email to the database.
+ */
+function kingmailer_log_email( $mailer, $is_sent, $error = '' ) {
+	$options = get_option('kingmailer-smtp');
+	if ( empty($options['log-enabled']) || $options['log-enabled'] !== '1' ) return;
+
+	global $wpdb;
+	$table = $wpdb->prefix . 'kingmailer_log';
+
+	$to_addresses = array();
+	foreach ( $mailer->getToAddresses() as $addr ) {
+		$to_addresses[] = isset($addr[1]) && $addr[1] ? $addr[1] . ' <' . $addr[0] . '>' : $addr[0];
+	}
+
+	$wpdb->insert( $table, array(
+		'sent_at'  => current_time('mysql'),
+		'to_email' => implode(', ', $to_addresses),
+		'subject'  => $mailer->Subject,
+		'message'  => $mailer->Body,
+		'status'   => $is_sent ? 'sent' : 'failed',
+		'error'    => $error,
+	), array('%s', '%s', '%s', '%s', '%s', '%s') );
+}
+
+/**
+ * Send a failure alert email.
+ */
+function kingmailer_send_failure_alert( $mailer ) {
+	$options = get_option('kingmailer-smtp');
+	if ( empty($options['alert-enabled']) || $options['alert-enabled'] !== '1' ) return;
+
+	$alert_email = !empty($options['alert-email']) ? $options['alert-email'] : get_option('admin_email');
+	if ( empty($alert_email) ) return;
+
+	$to_addresses = array();
+	foreach ( $mailer->getToAddresses() as $addr ) {
+		$to_addresses[] = $addr[0];
+	}
+
+	$subject = '[' . get_bloginfo('name') . '] Email delivery failed';
+	$body  = "King SMTP alert: an email failed to deliver.\n\n";
+	$body .= "To: " . implode(', ', $to_addresses) . "\n";
+	$body .= "Subject: " . $mailer->Subject . "\n";
+	$body .= "Time: " . current_time('mysql') . "\n\n";
+	$body .= "Check your Email Log: " . admin_url('options-general.php?page=kingmailer-smtp&tab=email-log');
+
+	// Use wp_mail directly (bypasses our plugin to avoid loops)
+	add_filter('kingmailer_skip_log', '__return_true');
+	wp_mail( $alert_email, $subject, $body );
+	remove_filter('kingmailer_skip_log', '__return_true');
+}
+
+/**
+ * Temporary function for error checking
  */
 function km_error_log($string, $source = "Unknown source")
 {
