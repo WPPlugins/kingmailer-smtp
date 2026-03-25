@@ -5,7 +5,7 @@ Contributors: kingmailer, chandersbs, krishnamoniz
 Tags: smtp, email log, wordpress smtp, gmail smtp, sendgrid smtp
 Requires at least: 3.3
 Tested up to: 6.9.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 
 Free SMTP and Email Log plugin for WordPress. No Pro version. Connect any SMTP provider, log every email, get failure alerts.
@@ -89,6 +89,10 @@ Email wordpress@kingsmtp.com or reach us on Telegram at @KingSMTPcom.
 
 
 == Changelog ==
+
+= 0.4.1 (2026-03-24) =
+* Fix: Prevent failure alert email loop when delivery fails
+* Fix: API timeout capped at 10s to prevent PHP execution time crash
 
 = 0.4.0 (2026-03-23) =
 * New: Tabbed admin interface (General, Email Log, Alerts, Test Email, Settings)

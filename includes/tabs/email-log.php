@@ -66,7 +66,8 @@ $log_enabled = $this->get_option('log-enabled', null, '1');
 			<thead>
 				<tr>
 					<th style="width:150px;">Date & Time</th>
-					<th style="width:200px;">To</th>
+					<th style="width:180px;">From</th>
+					<th style="width:180px;">To</th>
 					<th>Subject</th>
 					<th style="width:80px;">Status</th>
 					<th style="width:120px;">Actions</th>
@@ -76,6 +77,7 @@ $log_enabled = $this->get_option('log-enabled', null, '1');
 				<?php foreach ($logs as $log) : ?>
 					<tr>
 						<td style="font-size:12px;color:#555;"><?php echo esc_html(date('Y-m-d H:i', strtotime($log->sent_at))); ?></td>
+						<td style="word-break:break-all;font-size:12px;"><?php echo esc_html(!empty($log->from_email) ? $log->from_email : '—'); ?></td>
 						<td style="word-break:break-all;font-size:12px;"><?php echo esc_html($log->to_email); ?></td>
 						<td>
 							<?php echo esc_html($log->subject); ?>

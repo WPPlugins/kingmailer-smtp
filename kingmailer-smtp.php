@@ -4,7 +4,7 @@
 	 * Plugin Name:  King SMTP - Email Log & Delivery
 	 * Plugin URI:   https://wordpress.org/plugins/kingmailer-smtp/
 	 * Description:  Send WordPress emails via any SMTP provider. Free email logging, delivery alerts, and test tools. KingSMTP recommended.
-	 * Version:      0.4.0
+	 * Version:      0.4.1
 	 * Requires at least: 3.3
 	 * Author:       Kingmailer
 	 * Author URI:   https://kingsmtp.com
@@ -330,7 +330,7 @@
 
 
 if ( ! defined( 'KINGMAILERCO_SMTP_PLUGIN_VER' ) ) {
-	define( 'KINGMAILERCO_SMTP_PLUGIN_VER', '0.4.0' );
+	define( 'KINGMAILERCO_SMTP_PLUGIN_VER', '0.4.1' );
 }
 
 $kingmailer = new Kingmailer();
@@ -360,14 +360,17 @@ function kingmailer_log_email( $mailer, $is_sent, $error = '' ) {
 		$to_addresses[] = isset($addr[1]) && $addr[1] ? $addr[1] . ' <' . $addr[0] . '>' : $addr[0];
 	}
 
+	$from_email = $mailer->FromName ? $mailer->FromName . ' <' . $mailer->From . '>' : $mailer->From;
+
 	$wpdb->insert( $table, array(
-		'sent_at'  => current_time('mysql'),
-		'to_email' => implode(', ', $to_addresses),
-		'subject'  => $mailer->Subject,
-		'message'  => $mailer->Body,
-		'status'   => $is_sent ? 'sent' : 'failed',
-		'error'    => $error,
-	), array('%s', '%s', '%s', '%s', '%s', '%s') );
+		'sent_at'    => current_time('mysql'),
+		'from_email' => $from_email,
+		'to_email'   => implode(', ', $to_addresses),
+		'subject'    => $mailer->Subject,
+		'message'    => $mailer->Body,
+		'status'     => $is_sent ? 'sent' : 'failed',
+		'error'      => $error,
+	), array('%s', '%s', '%s', '%s', '%s', '%s', '%s') );
 }
 
 /**

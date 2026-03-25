@@ -112,6 +112,7 @@ class KingmailerAdmin extends Kingmailer
 			$sql = "CREATE TABLE $table (
 				id bigint(20) NOT NULL AUTO_INCREMENT,
 				sent_at datetime NOT NULL,
+				from_email varchar(255) NOT NULL DEFAULT '',
 				to_email varchar(255) NOT NULL,
 				subject varchar(500) NOT NULL,
 				message longtext,
@@ -125,6 +126,12 @@ class KingmailerAdmin extends Kingmailer
 
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 			dbDelta($sql);
+		} else {
+			// Add from_email column if it doesn't exist yet (upgrade from older version)
+			$col = $wpdb->get_var("SHOW COLUMNS FROM $table LIKE 'from_email'");
+			if (!$col) {
+				$wpdb->query("ALTER TABLE $table ADD COLUMN from_email varchar(255) NOT NULL DEFAULT '' AFTER sent_at");
+			}
 		}
 	}
 
