@@ -7,7 +7,7 @@
 class KingmailerAdmin extends Kingmailer
 {
 	private $tabs = array();
-	private $plugin_version = '0.4.0';
+	private $plugin_version = '0.4.5';
 
 	private $defaults = array(
 		'domain'        => '',
@@ -22,9 +22,10 @@ class KingmailerAdmin extends Kingmailer
 		'override-from' => '0',
 		'from-name'     => '',
 		'from-address'  => '',
-		'alert-email'   => '',
-		'alert-enabled' => '1',
-		'log-enabled'   => '1',
+		'alert-email'    => '',
+		'alert-enabled'  => '1',
+		'log-enabled'    => '1',
+		'log-retention'  => '30',
 	);
 
 	public function __construct()
@@ -39,6 +40,7 @@ class KingmailerAdmin extends Kingmailer
 			'email-log' => 'Email Log',
 			'alerts'    => 'Alerts',
 			'test'      => 'Test Email',
+			'blacklist' => 'Blacklist Monitor',
 			'settings'  => 'Settings',
 			'about'     => 'About',
 		);
@@ -49,6 +51,7 @@ class KingmailerAdmin extends Kingmailer
 			add_action('wp_ajax_kingmailer-test', array(&$this, 'ajax_send_test'));
 			add_action('wp_ajax_kingmailer-log-resend', array(&$this, 'ajax_resend_email'));
 			add_action('wp_ajax_kingmailer-log-delete', array(&$this, 'ajax_delete_log'));
+			add_action('wp_ajax_kingmailer-blacklist-check', array(&$this, 'ajax_blacklist_check'));
 		}
 
 		// Run upgrade routine on every load — safe, only acts when version changes
@@ -119,18 +122,30 @@ class KingmailerAdmin extends Kingmailer
 				headers text,
 				status varchar(20) NOT NULL DEFAULT 'sent',
 				error text,
+				provider_message_id varchar(255) DEFAULT NULL,
+				delivery_status varchar(20) DEFAULT NULL,
+				retry_count tinyint(3) NOT NULL DEFAULT 0,
 				PRIMARY KEY (id),
 				KEY sent_at (sent_at),
-				KEY status (status)
+				KEY status (status),
+				KEY delivery_status (delivery_status)
 			) $charset_collate;";
 
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 			dbDelta($sql);
 		} else {
-			// Add from_email column if it doesn't exist yet (upgrade from older version)
-			$col = $wpdb->get_var("SHOW COLUMNS FROM $table LIKE 'from_email'");
-			if (!$col) {
+			// Add missing columns for upgrades from older versions
+			if (!$wpdb->get_var("SHOW COLUMNS FROM $table LIKE 'from_email'")) {
 				$wpdb->query("ALTER TABLE $table ADD COLUMN from_email varchar(255) NOT NULL DEFAULT '' AFTER sent_at");
+			}
+			if (!$wpdb->get_var("SHOW COLUMNS FROM $table LIKE 'provider_message_id'")) {
+				$wpdb->query("ALTER TABLE $table ADD COLUMN provider_message_id varchar(255) DEFAULT NULL");
+			}
+			if (!$wpdb->get_var("SHOW COLUMNS FROM $table LIKE 'delivery_status'")) {
+				$wpdb->query("ALTER TABLE $table ADD COLUMN delivery_status varchar(20) DEFAULT NULL");
+			}
+			if (!$wpdb->get_var("SHOW COLUMNS FROM $table LIKE 'retry_count'")) {
+				$wpdb->query("ALTER TABLE $table ADD COLUMN retry_count tinyint(3) NOT NULL DEFAULT 0");
 			}
 		}
 	}
@@ -146,8 +161,20 @@ class KingmailerAdmin extends Kingmailer
 				array(&$this, 'options_page')
 			);
 			add_action("admin_print_scripts-{$this->hook_suffix}", array(&$this, 'admin_js'));
+			add_action("admin_print_styles-{$this->hook_suffix}", array(&$this, 'admin_css'));
 			add_filter("plugin_action_links_{$this->plugin_basename}", array(&$this, 'filter_plugin_actions'));
 		}
+	}
+
+	public function admin_css()
+	{
+		$version = defined('KINGMAILERCO_SMTP_PLUGIN_VER') ? KINGMAILERCO_SMTP_PLUGIN_VER : $this->plugin_version;
+		wp_enqueue_style(
+			'kingmailerco_smtp_admin_css',
+			plugins_url('/css/admin.css', $this->plugin_file),
+			array(),
+			$version
+		);
 	}
 
 	public function admin_js()
@@ -180,19 +207,19 @@ class KingmailerAdmin extends Kingmailer
 			$active_tab = 'general';
 		}
 		?>
-		<div class="wrap">
-			<h1><?php _e('King SMTP - Email Log & Delivery', 'kingmailer-smtp'); ?></h1>
+		<div class="wrap km-wrap">
+			<h1 class="screen-reader-text"><?php _e('King SMTP', 'kingmailer-smtp'); ?></h1>
 
-			<nav class="nav-tab-wrapper">
-				<?php foreach ($this->tabs as $tab_key => $tab_label) : ?>
-					<a href="?page=kingmailer-smtp&tab=<?php echo esc_attr($tab_key); ?>"
-					   class="nav-tab <?php echo $active_tab === $tab_key ? 'nav-tab-active' : ''; ?>">
-						<?php echo esc_html($tab_label); ?>
-					</a>
-				<?php endforeach; ?>
-			</nav>
+			<div class="km-plugin-wrap">
+<div class="km-tabs">
+					<?php foreach ($this->tabs as $tab_key => $tab_label) : ?>
+						<a href="?page=kingmailer-smtp&tab=<?php echo esc_attr($tab_key); ?>"
+						   class="km-tab <?php echo $active_tab === $tab_key ? 'active' : ''; ?>">
+							<?php echo esc_html($tab_label); ?>
+						</a>
+					<?php endforeach; ?>
+				</div>
 
-			<div class="tab-content" style="margin-top:20px;">
 				<?php
 				$tab_file = dirname(__FILE__) . '/tabs/' . $active_tab . '.php';
 				if (file_exists($tab_file)) {
@@ -331,4 +358,83 @@ class KingmailerAdmin extends Kingmailer
 		$wpdb->delete($table, array('id' => $id), array('%d'));
 		die(json_encode(array('success' => true)));
 	}
+
+	public function ajax_blacklist_check()
+	{
+		nocache_headers();
+		header('Content-Type: application/json');
+
+		if (!current_user_can('manage_options') || !wp_verify_nonce($_REQUEST['_wpnonce'], 'kingmailer_nonce')) {
+			die(json_encode(array('success' => false, 'error' => 'Unauthorized')));
+		}
+
+		$input = isset($_POST['ip']) ? sanitize_text_field($_POST['ip']) : '';
+		if (empty($input)) {
+			die(json_encode(array('success' => false, 'error' => 'Please enter an IP address or domain name.')));
+		}
+
+		// If it's a domain, resolve it to an IP
+		if (!filter_var($input, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+			$resolved = gethostbyname($input);
+			if ($resolved === $input || !filter_var($resolved, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+				die(json_encode(array('success' => false, 'error' => 'Could not resolve "' . esc_html($input) . '" to an IP address.')));
+			}
+			$ip = $resolved;
+		} else {
+			$ip = $input;
+		}
+
+		$dnsbls = array(
+			'zen.spamhaus.org'        => 'Spamhaus ZEN',
+			'bl.spamcop.net'          => 'SpamCop',
+			'dnsbl.sorbs.net'         => 'SORBS',
+			'b.barracudacentral.org'  => 'Barracuda',
+			'dnsbl-1.uceprotect.net'  => 'UCEProtect L1',
+			'psbl.surriel.com'        => 'PSBL',
+			'dnsbl.abuse.ch'          => 'abuse.ch',
+		);
+
+		$reversed = implode('.', array_reverse(explode('.', $ip)));
+		$results  = array();
+		$listed   = 0;
+
+		foreach ($dnsbls as $dnsbl => $label) {
+			$lookup   = $reversed . '.' . $dnsbl;
+			$resolved = gethostbyname($lookup);
+
+			if ($resolved === $lookup) {
+				// Did not resolve — not listed
+				$is_listed = false;
+				$response  = '';
+				$note      = '';
+			} elseif (substr($resolved, 0, 8) === '127.255.') {
+				// Query refused / unlicensed — treat as unknown, not as listed
+				$is_listed = false;
+				$response  = '';
+				$note      = 'query-refused';
+			} else {
+				$is_listed = true;
+				$response  = $resolved;
+				$note      = '';
+				$listed++;
+			}
+
+			$results[] = array(
+				'list'     => $label,
+				'listed'   => $is_listed,
+				'response' => $response,
+				'note'     => $note,
+			);
+		}
+
+		die(json_encode(array(
+			'success' => true,
+			'ip'      => $ip,
+			'input'   => $input,
+			'listed'  => $listed,
+			'total'   => count($dnsbls),
+			'results' => $results,
+		)));
+	}
+
 }

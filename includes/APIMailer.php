@@ -552,6 +552,22 @@ class APIMailer {
 	}
 
 	/**
+	 * Get the first numeric message ID returned by the Postal API after a successful send.
+	 *
+	 * @return int|null
+	 */
+	public function get_first_message_id() {
+		if ( isset( $this->response['body']->data->messages ) ) {
+			foreach ( $this->response['body']->data->messages as $email => $msg ) {
+				if ( isset( $msg->id ) ) {
+					return intval( $msg->id );
+				}
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * Whether the email is sent or not.
 	 * We basically check the response code from a request to provider.
 	 * Might not be 100% correct, not guarantees that email is delivered.

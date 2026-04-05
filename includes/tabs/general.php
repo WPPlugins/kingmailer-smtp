@@ -7,12 +7,16 @@ require_once dirname(__FILE__) . '/../providers/SMTP.php';
 require_once dirname(__FILE__) . '/../providers/Mailgun.php';
 require_once dirname(__FILE__) . '/../providers/SendGrid.php';
 require_once dirname(__FILE__) . '/../providers/Brevo.php';
+require_once dirname(__FILE__) . '/../providers/Gmail.php';
+require_once dirname(__FILE__) . '/../providers/AmazonSES.php';
 
 $providers = array(
 	new \Kingmailer\Providers\SMTP(),
 	new \Kingmailer\Providers\Mailgun(),
 	new \Kingmailer\Providers\SendGrid(),
 	new \Kingmailer\Providers\Brevo(),
+	new \Kingmailer\Providers\Gmail(),
+	new \Kingmailer\Providers\AmazonSES(),
 	new \Kingmailer\Providers\KingSMTP(),
 );
 

@@ -4,7 +4,7 @@
 	 * Plugin Name:  King SMTP - Email Log & Delivery
 	 * Plugin URI:   https://wordpress.org/plugins/kingmailer-smtp/
 	 * Description:  Send WordPress emails via any SMTP provider. Free email logging, delivery alerts, and test tools. KingSMTP recommended.
-	 * Version:      0.4.2
+	 * Version:      0.4.5
 	 * Requires at least: 3.3
 	 * Author:       Kingmailer
 	 * Author URI:   https://kingsmtp.com
@@ -330,7 +330,7 @@
 
 
 if ( ! defined( 'KINGMAILERCO_SMTP_PLUGIN_VER' ) ) {
-	define( 'KINGMAILERCO_SMTP_PLUGIN_VER', '0.4.2' );
+	define( 'KINGMAILERCO_SMTP_PLUGIN_VER', '0.4.5' );
 }
 
 $kingmailer = new Kingmailer();
@@ -347,36 +347,179 @@ if (is_admin()){
 
 /**
  * Log an email to the database.
+ * Returns the log entry ID (insert or update).
  */
-function kingmailer_log_email( $mailer, $is_sent, $error = '' ) {
+function kingmailer_log_email( $mailer, $is_sent, $error = '', $provider_message_id = null ) {
 	$options = get_option('kingmailer-smtp');
-	if ( empty($options['log-enabled']) || $options['log-enabled'] !== '1' ) return;
+	if ( empty($options['log-enabled']) || $options['log-enabled'] !== '1' ) return null;
 
 	global $wpdb;
 	$table = $wpdb->prefix . 'kingmailer_log';
+
+	$delivery_status = null;
+	if ( $is_sent && $provider_message_id ) {
+		$delivery_status = 'pending';
+	}
+
+	// If this is a retry, UPDATE the existing log entry instead of inserting
+	$retry_log_id = ! empty( $GLOBALS['kingmailer_retry_log_id'] ) ? intval( $GLOBALS['kingmailer_retry_log_id'] ) : 0;
+	if ( $retry_log_id ) {
+		$wpdb->update( $table, array(
+			'status'              => $is_sent ? 'sent' : 'retrying',
+			'error'               => $error,
+			'provider_message_id' => $provider_message_id,
+			'delivery_status'     => $delivery_status,
+		), array( 'id' => $retry_log_id ), array( '%s', '%s', '%s', '%s' ), array( '%d' ) );
+		return $retry_log_id;
+	}
 
 	$to_addresses = array();
 	foreach ( $mailer->getToAddresses() as $addr ) {
 		$to_addresses[] = isset($addr[1]) && $addr[1] ? $addr[1] . ' <' . $addr[0] . '>' : $addr[0];
 	}
-
 	$from_email = $mailer->FromName ? $mailer->FromName . ' <' . $mailer->From . '>' : $mailer->From;
 
 	$wpdb->insert( $table, array(
-		'sent_at'    => current_time('mysql'),
-		'from_email' => $from_email,
-		'to_email'   => implode(', ', $to_addresses),
-		'subject'    => $mailer->Subject,
-		'message'    => $mailer->Body,
-		'status'     => $is_sent ? 'sent' : 'failed',
-		'error'      => $error,
-	), array('%s', '%s', '%s', '%s', '%s', '%s', '%s') );
+		'sent_at'             => current_time('mysql'),
+		'from_email'          => $from_email,
+		'to_email'            => implode(', ', $to_addresses),
+		'subject'             => $mailer->Subject,
+		'message'             => $mailer->Body,
+		'status'              => $is_sent ? 'sent' : 'retrying',
+		'error'               => $error,
+		'provider_message_id' => $provider_message_id,
+		'delivery_status'     => $delivery_status,
+		'retry_count'         => 0,
+	), array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d' ) );
+
+	return $wpdb->insert_id;
+}
+
+/**
+ * Async retry handler — called by WP cron.
+ * Retry schedule: attempt 1 after 1 min, attempt 2 after 5 min. Alert on final failure.
+ */
+function kingmailer_do_retry_email( $log_id ) {
+	global $wpdb;
+	$table = $wpdb->prefix . 'kingmailer_log';
+
+	$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM $table WHERE id = %d", intval($log_id) ) );
+	if ( ! $row || $row->status === 'sent' ) return;
+
+	$retry_count = intval( $row->retry_count ) + 1;
+	$wpdb->update( $table, array( 'retry_count' => $retry_count ), array( 'id' => $log_id ), array( '%d' ), array( '%d' ) );
+
+	// Attempt resend — set global so kingmailer_log_email updates instead of inserts
+	$GLOBALS['kingmailer_retry_log_id'] = $log_id;
+	$result = wp_mail( $row->to_email, $row->subject, $row->message );
+	unset( $GLOBALS['kingmailer_retry_log_id'] );
+
+	if ( $result ) return; // Log entry already updated to 'sent' by kingmailer_log_email
+
+	// Still failing — schedule next retry or give up
+	if ( $retry_count < 2 ) {
+		$delay = ( $retry_count === 1 ) ? 300 : 300; // 5 minutes
+		wp_schedule_single_event( time() + $delay, 'kingmailer_retry_email', array( $log_id ) );
+	} else {
+		// Final failure — update status and send alert
+		$wpdb->update( $table, array( 'status' => 'failed' ), array( 'id' => $log_id ), array( '%s' ), array( '%d' ) );
+		// Send alert using stored log data
+		$options     = get_option('kingmailer-smtp');
+		$alert_email = ! empty($options['alert-email']) ? $options['alert-email'] : get_option('admin_email');
+		if ( $alert_email && ! empty($options['alert-enabled']) && $options['alert-enabled'] === '1' ) {
+			$subject = '[' . get_bloginfo('name') . '] Email delivery failed';
+			$body  = "King SMTP alert: an email failed to deliver after 3 attempts.\n\n";
+			$body .= "To: " . $row->to_email . "\n";
+			$body .= "Subject: " . $row->subject . "\n";
+			$body .= "Time: " . $row->sent_at . "\n";
+			if ( ! empty($row->error) ) {
+				$body .= "Error: " . $row->error . "\n";
+			}
+			$body .= "\nCheck your Email Log: " . admin_url('options-general.php?page=kingmailer-smtp&tab=email-log');
+			add_filter('kingmailer_skip_log', '__return_true');
+			wp_mail( $alert_email, $subject, $body );
+			remove_filter('kingmailer_skip_log', '__return_true');
+		}
+	}
+}
+add_action( 'kingmailer_retry_email', 'kingmailer_do_retry_email' );
+
+/**
+ * Webhook endpoint — receives delivery status events from Postal/KingSMTP.
+ * Configure your Postal server to POST to: [site]/wp-json/kingmailer-smtp/v1/webhook
+ */
+add_action( 'rest_api_init', function() {
+	register_rest_route( 'kingmailer-smtp/v1', '/webhook', array(
+		'methods'             => 'POST',
+		'callback'            => 'kingmailer_handle_webhook',
+		'permission_callback' => '__return_true',
+	));
+});
+
+function kingmailer_handle_webhook( $request ) {
+	global $wpdb;
+	$table   = $wpdb->prefix . 'kingmailer_log';
+	$payload = $request->get_json_params();
+	if ( empty($payload) ) return new WP_REST_Response( array('status' => 'ignored'), 200 );
+
+	$event      = isset($payload['event']) ? $payload['event'] : '';
+	$message_id = isset($payload['payload']['message']['id']) ? intval($payload['payload']['message']['id']) : 0;
+	if ( !$message_id ) return new WP_REST_Response( array('status' => 'ignored'), 200 );
+
+	$event_map = array(
+		'MessageDelivered' => 'delivered',
+		'MessageBounced'   => 'bounced',
+		'MessageHeld'      => 'failed',
+		'MessageDelayed'   => 'pending',
+	);
+
+	if ( !isset($event_map[$event]) ) return new WP_REST_Response( array('status' => 'ignored'), 200 );
+
+	$wpdb->update(
+		$table,
+		array( 'delivery_status' => $event_map[$event] ),
+		array( 'provider_message_id' => $message_id ),
+		array( '%s' ),
+		array( '%d' )
+	);
+
+	return new WP_REST_Response( array('status' => 'ok'), 200 );
+}
+
+/**
+ * Daily maintenance: auto-resolve pending deliveries + clean up old log entries.
+ */
+function kingmailer_daily_maintenance() {
+	global $wpdb;
+	$table   = $wpdb->prefix . 'kingmailer_log';
+	$options = get_option('kingmailer-smtp');
+
+	// Auto-resolve pending deliveries older than 24h (fallback when no webhook configured)
+	$wpdb->query(
+		"UPDATE $table SET delivery_status = 'delivered'
+		 WHERE delivery_status = 'pending'
+		 AND sent_at < DATE_SUB(NOW(), INTERVAL 24 HOUR)"
+	);
+
+	// Delete old log entries based on retention setting
+	$retention = isset($options['log-retention']) ? intval($options['log-retention']) : 30;
+	if ( $retention > 0 ) {
+		$wpdb->query( $wpdb->prepare(
+			"DELETE FROM $table WHERE sent_at < DATE_SUB(NOW(), INTERVAL %d DAY)",
+			$retention
+		));
+	}
+}
+add_action( 'kingmailer_daily_maintenance', 'kingmailer_daily_maintenance' );
+
+if ( !wp_next_scheduled('kingmailer_daily_maintenance') ) {
+	wp_schedule_event( time(), 'daily', 'kingmailer_daily_maintenance' );
 }
 
 /**
  * Send a failure alert email.
  */
-function kingmailer_send_failure_alert( $mailer ) {
+function kingmailer_send_failure_alert( $mailer, $error = '' ) {
 	$options = get_option('kingmailer-smtp');
 	if ( empty($options['alert-enabled']) || $options['alert-enabled'] !== '1' ) return;
 
@@ -388,12 +531,20 @@ function kingmailer_send_failure_alert( $mailer ) {
 		$to_addresses[] = $addr[0];
 	}
 
+	// Fallback to PHPMailer's ErrorInfo if no error string passed
+	if ( empty($error) && !empty($mailer->ErrorInfo) ) {
+		$error = $mailer->ErrorInfo;
+	}
+
 	$subject = '[' . get_bloginfo('name') . '] Email delivery failed';
 	$body  = "King SMTP alert: an email failed to deliver.\n\n";
 	$body .= "To: " . implode(', ', $to_addresses) . "\n";
 	$body .= "Subject: " . $mailer->Subject . "\n";
-	$body .= "Time: " . current_time('mysql') . "\n\n";
-	$body .= "Check your Email Log: " . admin_url('options-general.php?page=kingmailer-smtp&tab=email-log');
+	$body .= "Time: " . current_time('mysql') . "\n";
+	if ( !empty($error) ) {
+		$body .= "Error: " . $error . "\n";
+	}
+	$body .= "\nCheck your Email Log: " . admin_url('options-general.php?page=kingmailer-smtp&tab=email-log');
 
 	// Use wp_mail directly (bypasses our plugin to avoid loops)
 	add_filter('kingmailer_skip_log', '__return_true');

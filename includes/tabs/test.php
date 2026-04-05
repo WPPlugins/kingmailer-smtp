@@ -2,25 +2,19 @@
 // Test Email tab
 if (!defined('ABSPATH')) exit;
 ?>
-<div style="background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:24px 28px;max-width:500px;">
-	<h2 style="margin-top:0;">Send a Test Email</h2>
-	<p style="color:#555;">Send a test email to verify your configuration is working correctly.</p>
+<div class="km-padded">
+	<div class="km-test-card">
+		<p>Send a test email to verify your SMTP settings are working correctly.</p>
 
-	<table class="form-table">
-		<tr>
-			<th scope="row">Send To</th>
-			<td>
-				<input type="email" id="km-test-email" class="regular-text"
-					value="<?php echo esc_attr(get_option('admin_email')); ?>"
-					placeholder="<?php echo esc_attr(get_option('admin_email')); ?>" />
-				<p class="description">Defaults to your admin email address.</p>
-			</td>
-		</tr>
-	</table>
+		<div class="km-form-row" style="max-width:460px;">
+			<div class="km-form-label">Send To</div>
+			<input class="km-field-input" id="km-test-email" type="email"
+				value="<?php echo esc_attr(get_option('admin_email')); ?>"
+				placeholder="<?php echo esc_attr(get_option('admin_email')); ?>">
+		</div>
 
-	<p>
-		<button id="kingmailer-test" class="button button-primary">Send Test Email</button>
-	</p>
+		<button type="button" id="kingmailer-test" class="km-btn km-btn-primary">Send Test Email</button>
 
-	<div id="km-test-result" style="display:none;margin-top:16px;padding:12px 16px;border-radius:4px;"></div>
+		<div id="km-test-result" class="km-test-result" style="display:none;"></div>
+	</div>
 </div>

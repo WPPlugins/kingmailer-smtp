@@ -5,10 +5,10 @@ Contributors: kingmailer, chandersbs, krishnamoniz
 Tags: smtp, email log, wordpress smtp, gmail smtp, sendgrid smtp
 Requires at least: 3.3
 Tested up to: 6.9.4
-Stable tag: 0.4.2
+Stable tag: 0.4.5
 License: GPLv2 or later
 
-Free SMTP and Email Log plugin for WordPress. No Pro version. Connect any SMTP provider, log every email, get failure alerts.
+Free SMTP and Email Log plugin for WordPress. Connect any SMTP provider, log every email, get failure alerts. Bitcoin SMTP.
 
 == Description ==
 
@@ -89,6 +89,10 @@ Email wordpress@kingsmtp.com or reach us on Telegram at @KingSMTPcom.
 
 
 == Changelog ==
+
+= 0.4.3 (2026-03-25) =
+* New: View details page per email in Email Log (body preview, error details)
+* New: Error reason included in failure alert emails
 
 = 0.4.2 (2026-03-25) =
 * New: From column added to Email Log

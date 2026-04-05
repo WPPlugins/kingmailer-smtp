@@ -45,11 +45,21 @@ class KingSMTP extends ProviderAbstract {
 		<?php
 	}
 
+	private $last_message_id = null;
+
 	public function send( $mailer ) {
 		$api_mailer = new \Kingmailer\APIMailer( $mailer );
 		if ( ! $api_mailer ) return false;
 
 		$api_mailer->send();
-		return $api_mailer->is_email_sent();
+		$is_sent = $api_mailer->is_email_sent();
+		if ( $is_sent ) {
+			$this->last_message_id = $api_mailer->get_first_message_id();
+		}
+		return $is_sent;
+	}
+
+	public function get_last_message_id() {
+		return $this->last_message_id;
 	}
 }

@@ -19,17 +19,15 @@ jQuery(document).ready(function ($) {
             $btn.prop('disabled', false).text('Send Test Email');
             var ok = response.success;
             $result
-                .css({
-                    background: ok ? '#eafaf1' : '#fdf2f2',
-                    border: '1px solid ' + (ok ? '#27ae60' : '#c0392b'),
-                    color: ok ? '#1e8449' : '#922b21'
-                })
-                .text(response.message)
-                .show();
+                .removeClass('success error')
+                .addClass(ok ? 'success' : 'error')
+                .text(ok ? '✓ ' + response.message : '✕ ' + response.message)
+                .css('display', 'flex');
         }, 'json').fail(function () {
             $btn.prop('disabled', false).text('Send Test Email');
-            $result.css({ background: '#fdf2f2', border: '1px solid #c0392b', color: '#922b21' })
-                .text('Request failed. Check your browser console.').show();
+            $result.removeClass('success').addClass('error')
+                .text('✕ Request failed. Check your browser console.')
+                .css('display', 'flex');
         });
     });
 
@@ -54,6 +52,7 @@ jQuery(document).ready(function ($) {
         if (!confirm('Delete this log entry?')) return;
         var $btn = $(this);
         var id = $btn.data('id');
+        var redirect = $btn.data('redirect') || '';
         var $row = $btn.closest('tr');
 
         $.post(ajax.ajax_url, {
@@ -61,7 +60,13 @@ jQuery(document).ready(function ($) {
             _wpnonce: ajax.ajax_nonce,
             id: id
         }, function (response) {
-            if (response.success) $row.fadeOut(200, function () { $(this).remove(); });
+            if (response.success) {
+                if (redirect) {
+                    window.location.href = redirect;
+                } else {
+                    $row.fadeOut(200, function () { $(this).remove(); });
+                }
+            }
         }, 'json');
     });
 

@@ -76,20 +76,23 @@ class MailCatcherV6 extends \PHPMailer\PHPMailer\PHPMailer implements MailCatche
 		do_action( 'kingmailer_smtp_send_before', $this );
 
 		global $kingmailer;
-		$provider = $kingmailer ? $kingmailer->get_provider() : null;
-		$slug     = $kingmailer ? $kingmailer->get_provider_slug() : 'kingsmtp';
+		$provider            = $kingmailer ? $kingmailer->get_provider() : null;
+		$slug                = $kingmailer ? $kingmailer->get_provider_slug() : 'kingsmtp';
+		$is_retry            = ! empty( $GLOBALS['kingmailer_retry_log_id'] );
 
-		$is_sent = false;
-		$error   = '';
+		$is_sent             = false;
+		$error               = '';
+		$provider_message_id = null;
 
 		try {
 			if ( $slug === 'smtp' ) {
-				// PHPMailer handles SMTP natively via phpmailer_init hook
 				$is_sent = $this->postSend();
 			} elseif ( $provider ) {
-				// API-based provider (KingSMTP, Mailgun, SendGrid, etc.)
 				$this->Mailer = 'mail'; // phpcs:ignore
 				$is_sent = $provider->send( $this );
+				if ( $is_sent && method_exists( $provider, 'get_last_message_id' ) ) {
+					$provider_message_id = $provider->get_last_message_id();
+				}
 			}
 		} catch ( \PHPMailer\PHPMailer\Exception $e ) {
 			$this->mailHeader = ''; // phpcs:ignore
@@ -100,9 +103,17 @@ class MailCatcherV6 extends \PHPMailer\PHPMailer\PHPMailer implements MailCatche
 
 		// Skip log and alert for alert emails (loop prevention)
 		if ( ! apply_filters( 'kingmailer_skip_log', false ) ) {
-			kingmailer_log_email( $this, $is_sent, $error );
+			$log_id = kingmailer_log_email( $this, $is_sent, $error, $provider_message_id );
+
 			if ( ! $is_sent ) {
-				kingmailer_send_failure_alert( $this );
+				if ( ! $is_retry && $log_id ) {
+					// First failure: schedule retry after 1 minute, don't alert yet
+					wp_schedule_single_event( time() + 60, 'kingmailer_retry_email', array( $log_id ) );
+				} elseif ( ! $is_retry ) {
+					// Log disabled, no retry possible — alert immediately
+					kingmailer_send_failure_alert( $this, $error );
+				}
+				// If $is_retry: the cron handler decides whether to retry again or alert
 			}
 		}
 
