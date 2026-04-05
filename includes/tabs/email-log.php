@@ -192,7 +192,7 @@ $log_enabled = $this->get_option('log-enabled', null, '1');
 		<!-- Mobile cards -->
 		<div class="km-log-cards">
 			<?php foreach ($logs as $log) : ?>
-			<div class="km-log-card">
+			<a href="?page=kingmailer-smtp&tab=email-log&action=view&log_id=<?php echo intval($log->id); ?>" class="km-log-card km-log-card-link">
 				<div class="km-log-card-top">
 					<div class="km-log-card-subject"><?php echo esc_html($log->subject); ?></div>
 					<?php if ($log->status === 'sent') : ?>
@@ -208,12 +208,7 @@ $log_enabled = $this->get_option('log-enabled', null, '1');
 					<div>To: <span class="km-to-val"><?php echo esc_html($log->to_email); ?></span></div>
 					<div><?php echo esc_html(date('Y-m-d H:i', strtotime($log->sent_at))); ?></div>
 				</div>
-				<div class="km-log-card-actions">
-					<a href="?page=kingmailer-smtp&tab=email-log&action=view&log_id=<?php echo intval($log->id); ?>" class="km-action-btn km-action-view">View</a>
-					<button type="button" class="km-action-btn km-action-resend km-resend" data-id="<?php echo intval($log->id); ?>">Resend</button>
-					<button type="button" class="km-action-btn km-action-delete km-delete-log" data-id="<?php echo intval($log->id); ?>">Delete</button>
-				</div>
-			</div>
+			</a>
 			<?php endforeach; ?>
 		</div>
 

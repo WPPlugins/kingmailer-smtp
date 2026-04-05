@@ -7,7 +7,7 @@
 class KingmailerAdmin extends Kingmailer
 {
 	private $tabs = array();
-	private $plugin_version = '0.4.5';
+	private $plugin_version = '0.4.6';
 
 	private $defaults = array(
 		'domain'        => '',
@@ -36,8 +36,8 @@ class KingmailerAdmin extends Kingmailer
 		register_activation_hook($this->plugin_file, array(&$this, 'on_activate'));
 
 		$this->tabs = array(
-			'general'   => 'General',
 			'email-log' => 'Email Log',
+			'general'   => 'General',
 			'alerts'    => 'Alerts',
 			'test'      => 'Test Email',
 			'blacklist' => 'Blacklist Monitor',
