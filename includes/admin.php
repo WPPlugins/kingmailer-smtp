@@ -7,7 +7,7 @@
 class KingmailerAdmin extends Kingmailer
 {
 	private $tabs = array();
-	private $plugin_version = '0.4.7';
+	private $plugin_version = '0.4.8';
 
 	private $defaults = array(
 		'domain'        => '',

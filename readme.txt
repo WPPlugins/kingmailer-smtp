@@ -2,10 +2,10 @@ King SMTP - Email Log & Delivery
 ================================
 
 Contributors: kingmailer, chandersbs, krishnamoniz
-Tags: smtp, email log, wordpress smtp, gmail smtp, sendgrid smtp
+Tags: bitcoin smtp, email log, wordpress smtp, gmail smtp, sendgrid smtp
 Requires at least: 3.3
 Tested up to: 6.9.4
-Stable tag: 0.4.7
+Stable tag: 0.4.8
 License: GPLv2 or later
 
 Free SMTP and Email Log plugin for WordPress. Connect any SMTP provider, log every email, get failure alerts. Bitcoin SMTP.
