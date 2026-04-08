@@ -32,50 +32,6 @@ if (!defined('ABSPATH')) exit;
 				</div>
 			</div>
 
-			<!-- Slack (coming soon) -->
-			<div class="km-alert-card" style="opacity:0.55;">
-				<div class="km-alert-card-header">
-					<div class="km-alert-card-info">
-						<h4>Slack <span style="font-size:0.68rem;color:var(--km-text-muted);font-weight:400;background:var(--km-off-white);border:1px solid var(--km-border);padding:1px 6px;border-radius:4px;margin-left:4px;">Coming soon</span></h4>
-						<p>Post to a Slack channel when delivery fails.</p>
-					</div>
-					<label class="km-toggle">
-						<input type="checkbox" disabled>
-						<div class="km-toggle-track"></div>
-						<div class="km-toggle-thumb"></div>
-					</label>
-				</div>
-			</div>
-
-			<!-- Discord (coming soon) -->
-			<div class="km-alert-card" style="opacity:0.55;">
-				<div class="km-alert-card-header">
-					<div class="km-alert-card-info">
-						<h4>Discord <span style="font-size:0.68rem;color:var(--km-text-muted);font-weight:400;background:var(--km-off-white);border:1px solid var(--km-border);padding:1px 6px;border-radius:4px;margin-left:4px;">Coming soon</span></h4>
-						<p>Send a Discord message when delivery fails.</p>
-					</div>
-					<label class="km-toggle">
-						<input type="checkbox" disabled>
-						<div class="km-toggle-track"></div>
-						<div class="km-toggle-thumb"></div>
-					</label>
-				</div>
-			</div>
-
-			<!-- Webhook (coming soon) -->
-			<div class="km-alert-card" style="opacity:0.55;">
-				<div class="km-alert-card-header">
-					<div class="km-alert-card-info">
-						<h4>Webhook <span style="font-size:0.68rem;color:var(--km-text-muted);font-weight:400;background:var(--km-off-white);border:1px solid var(--km-border);padding:1px 6px;border-radius:4px;margin-left:4px;">Coming soon</span></h4>
-						<p>POST failure data to any custom endpoint.</p>
-					</div>
-					<label class="km-toggle">
-						<input type="checkbox" disabled>
-						<div class="km-toggle-track"></div>
-						<div class="km-toggle-thumb"></div>
-					</label>
-				</div>
-			</div>
 
 		</div>
 

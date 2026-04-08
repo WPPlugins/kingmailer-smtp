@@ -27,14 +27,12 @@ if (!defined('ABSPATH')) exit;
 				<h4>Log Retention</h4>
 				<p>How long to keep email log entries. Emails older than this are automatically deleted.</p>
 			</div>
-			<select class="km-field-select" name="kingmailer-smtp[log-retention]" style="max-width:140px;">
-				<?php
-				$retention = intval($this->get_option('log-retention', null, 30));
-				foreach (array(7 => '7 days', 14 => '14 days', 30 => '30 days', 60 => '60 days', 90 => '90 days') as $val => $label) :
-				?>
-					<option value="<?php echo $val; ?>" <?php selected($retention, $val); ?>><?php echo esc_html($label); ?></option>
-				<?php endforeach; ?>
-			</select>
+			<div style="display:flex;align-items:center;gap:8px;">
+				<input type="number" class="km-field-input" name="kingmailer-smtp[log-retention]"
+					value="<?php echo intval($this->get_option('log-retention', null, 30)); ?>"
+					min="1" max="365" style="max-width:90px;">
+				<span style="font-size:0.875rem;color:var(--km-muted);">days</span>
+			</div>
 		</div>
 
 		<div class="km-btn-actions">

@@ -7,7 +7,7 @@
 class KingmailerAdmin extends Kingmailer
 {
 	private $tabs = array();
-	private $plugin_version = '0.4.6';
+	private $plugin_version = '0.4.7';
 
 	private $defaults = array(
 		'domain'        => '',
@@ -202,9 +202,9 @@ class KingmailerAdmin extends Kingmailer
 
 	public function options_page()
 	{
-		$active_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'general';
+		$active_tab = isset($_GET['tab']) ? sanitize_key($_GET['tab']) : 'email-log';
 		if (!array_key_exists($active_tab, $this->tabs)) {
-			$active_tab = 'general';
+			$active_tab = 'email-log';
 		}
 		?>
 		<div class="wrap km-wrap">
