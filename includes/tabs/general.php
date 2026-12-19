@@ -26,7 +26,7 @@ $active_provider = $this->get_provider_slug();
 	<?php settings_fields('kingmailer-smtp'); ?>
 
 	<div style="background:#fff;border:1px solid #e0e0e0;border-radius:4px;padding:24px 28px;max-width:700px;">
-		<h2 style="margin-top:0;">Email Provider</h2>
+		<h2 style="margin-top:0;"><?php esc_html_e('Email Provider', 'kingmailer-smtp'); ?></h2>
 
 		<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;">
 			<?php foreach ($providers as $provider) : ?>
@@ -55,19 +55,19 @@ $active_provider = $this->get_provider_slug();
 			</div>
 		<?php endforeach; ?>
 
-		<h2 style="margin-top:28px;padding-top:20px;border-top:1px solid #eee;">Sender Details</h2>
+		<h2 style="margin-top:28px;padding-top:20px;border-top:1px solid #eee;"><?php esc_html_e('Sender Details', 'kingmailer-smtp'); ?></h2>
 		<table class="form-table">
 			<tr>
-				<th scope="row">From Name</th>
+				<th scope="row"><?php esc_html_e('From Name', 'kingmailer-smtp'); ?></th>
 				<td>
 					<input type="text" class="regular-text"
 						name="kingmailer-smtp[from-name]"
 						value="<?php esc_attr_e($this->get_option('from-name')); ?>"
-						placeholder="Your Site Name" />
+						placeholder="<?php esc_attr_e('Your Site Name', 'kingmailer-smtp'); ?>" />
 				</td>
 			</tr>
 			<tr>
-				<th scope="row">From Address</th>
+				<th scope="row"><?php esc_html_e('From Address', 'kingmailer-smtp'); ?></th>
 				<td>
 					<input type="text" class="regular-text"
 						name="kingmailer-smtp[from-address]"
@@ -76,11 +76,11 @@ $active_provider = $this->get_provider_slug();
 				</td>
 			</tr>
 			<tr>
-				<th scope="row">Override "From" Details</th>
+				<th scope="row"><?php esc_html_e('Override "From" Details', 'kingmailer-smtp'); ?></th>
 				<td>
 					<select name="kingmailer-smtp[override-from]">
-						<option value="1" <?php selected('1', $this->get_option('override-from', null, '1')); ?>>Yes — always use the above From Name & Address</option>
-						<option value="0" <?php selected('0', $this->get_option('override-from', null, '0')); ?>>No — use whatever the plugin/theme sets</option>
+						<option value="1" <?php selected('1', $this->get_option('override-from', null, '1')); ?>><?php esc_html_e('Yes — always use the above From Name & Address', 'kingmailer-smtp'); ?></option>
+						<option value="0" <?php selected('0', $this->get_option('override-from', null, '0')); ?>><?php esc_html_e('No — use whatever the plugin/theme sets', 'kingmailer-smtp'); ?></option>
 					</select>
 				</td>
 			</tr>
@@ -88,7 +88,7 @@ $active_provider = $this->get_provider_slug();
 	</div>
 
 	<p class="submit" style="margin-top:16px;">
-		<input type="submit" class="button-primary" value="Save Changes" />
+		<input type="submit" class="button-primary" value="<?php esc_attr_e('Save Changes', 'kingmailer-smtp'); ?>" />
 	</p>
 </form>
 

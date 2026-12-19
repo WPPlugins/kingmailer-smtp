@@ -1,0 +1,468 @@
+# Copyright (C) 2026 Kingmailer
+# This file is distributed under the same license as the King SMTP - Email Log & Delivery plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: King SMTP - Email Log & Delivery 0.4.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kingmailer-smtp\n"
+"PO-Revision-Date: 2026-05-28T00:00:00+00:00\n"
+"Last-Translator: KingSMTP <info@kingsmtp.com>\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: KingSMTP\n"
+"X-Domain: kingmailer-smtp\n"
+
+#. Plugin Name of the plugin
+msgid "King SMTP - Email Log & Delivery"
+msgstr "King SMTP - Журнал писем и доставка"
+
+#. Description of the plugin
+msgid "Send WordPress emails via any SMTP provider. Includes email logging, delivery failure alerts, blacklist monitoring, and detailed per-email diagnostics. Bitcoin SMTP."
+msgstr "Отправка WordPress-писем через любой SMTP-провайдер. Включает журнал писем, оповещения об ошибках доставки, мониторинг чёрных списков и подробную диагностику каждого письма. Биткоин SMTP."
+
+#: includes/admin.php:39
+msgid "Email Log"
+msgstr "Журнал писем"
+
+#: includes/admin.php:40
+msgid "General"
+msgstr "Общие"
+
+#: includes/admin.php:41
+msgid "Alerts"
+msgstr "Оповещения"
+
+#: includes/admin.php:42
+msgid "Test Email"
+msgstr "Тестовое письмо"
+
+#: includes/admin.php:43
+msgid "Blacklist Monitor"
+msgstr "Мониторинг чёрных списков"
+
+#: includes/admin.php:44
+#: includes/admin.php:198
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/admin.php:45
+msgid "About"
+msgstr "О плагине"
+
+#: includes/admin.php:157
+#: includes/admin.php:158
+#: includes/admin.php:211
+msgid "King SMTP"
+msgstr "King SMTP"
+
+#: includes/admin.php:280
+msgid "King SMTP is not configured yet. <a href=\"%s\">Set up your email provider</a> to start sending."
+msgstr "King SMTP ещё не настроен. <a href=\"%s\">Настройте почтовый провайдер</a>, чтобы начать отправку."
+
+#: includes/options-page.php:27
+msgid "KingSMTP (formerly known as Kingmailer)"
+msgstr "KingSMTP (ранее известный как Kingmailer)"
+
+#: includes/options-page.php:34
+msgid "A <a href=\"%1$s\" target=\"%2$s\">KingSMTP</a> or a Postal installation account, is required to use this plugin."
+msgstr "Для использования этого плагина требуется аккаунт <a href=\"%1$s\" target=\"%2$s\">KingSMTP</a> или установка Postal."
+
+#: includes/options-page.php:46
+msgid "Configuration"
+msgstr "Конфигурация"
+
+#: includes/options-page.php:53
+msgid "Your Domain"
+msgstr "Ваш домен"
+
+#: includes/options-page.php:65
+msgid "The domain you have added in your KingSMTP-account. Visit <a href=\"%1$s\" target=\"%2$s\">kingsmtp.com</a> to sign up for an account."
+msgstr "Домен, добавленный в ваш аккаунт KingSMTP. Посетите <a href=\"%1$s\" target=\"%2$s\">kingsmtp.com</a>, чтобы зарегистрироваться."
+
+#: includes/options-page.php:80
+#: includes/tabs/general.php:61
+msgid "From Name"
+msgstr "Имя отправителя"
+
+#: includes/options-page.php:90
+msgid "The \"User Name\" part of the sender information. This can be your domain name."
+msgstr "Часть «Имя пользователя» в информации об отправителе. Это может быть ваше доменное имя."
+
+#: includes/options-page.php:97
+#: includes/tabs/general.php:70
+msgid "From Address"
+msgstr "Адрес отправителя"
+
+#: includes/options-page.php:108
+msgid "The &lt;info@example.com&gt; part of the sender information. This address will appear as the `From` address on sent mail. <strong>It is recommended that the @mydomain portion matches your KingSMTP sending domain.</strong>"
+msgstr "Часть &lt;info@example.com&gt; в информации об отправителе. Этот адрес будет отображаться как адрес «От» в отправленных письмах. <strong>Рекомендуется, чтобы часть @mydomain совпадала с вашим отправляющим доменом KingSMTP.</strong>"
+
+#: includes/options-page.php:115
+#: includes/tabs/general.php:79
+msgid "Override \"From\" Details"
+msgstr "Переопределить данные «От»"
+
+#: includes/options-page.php:119
+#: includes/options-page.php:137
+msgid "Yes"
+msgstr "Да"
+
+#: includes/options-page.php:120
+#: includes/options-page.php:138
+msgid "No"
+msgstr "Нет"
+
+#: includes/options-page.php:124
+msgid "If enabled, all emails will be sent with the above <code>From Name</code> and <code>From Address</code>, regardless of values set by other plugins. Useful for cases where other plugins don't play nice with our settings. Defaults to \"Yes\"."
+msgstr "Если включено, все письма будут отправляться с указанными выше <code>Именем отправителя</code> и <code>Адресом отправителя</code>, независимо от значений, установленных другими плагинами. Полезно, когда другие плагины конфликтуют с нашими настройками. По умолчанию «Да»."
+
+#: includes/options-page.php:133
+msgid "Use HTTP API"
+msgstr "Использовать HTTP API"
+
+#: includes/options-page.php:142
+msgid "Set this to \"No\" if your server cannot make outbound HTTP connections or if emails are not being delivered. \"No\" will cause this plugin to use SMTP. Defaults to \"Yes\"."
+msgstr "Установите «Нет», если ваш сервер не может выполнять исходящие HTTP-соединения или письма не доставляются. «Нет» заставит плагин использовать SMTP. По умолчанию «Да»."
+
+#: includes/options-page.php:149
+msgid "API-host"
+msgstr "API-хост"
+
+#: includes/options-page.php:158
+msgid "Your KingSMTP or Postal API-host. Default at \"kingmailer.org\""
+msgstr "Ваш API-хост KingSMTP или Postal. По умолчанию «kingmailer.org»"
+
+#: includes/options-page.php:164
+msgid "API Key"
+msgstr "API-ключ"
+
+#: includes/options-page.php:172
+msgid "Your KingSMTP API key. Create an API by visiting the credentials section in your KingSMTP-account or Postal installation account."
+msgstr "Ваш API-ключ KingSMTP. Создайте API в разделе учётных данных вашего аккаунта KingSMTP или установки Postal."
+
+#: includes/options-page.php:178
+msgid "SMTP-host"
+msgstr "SMTP-хост"
+
+#: includes/options-page.php:187
+msgid "Your KingSMTP SMTP-host. Default at \"kingmailer.org\""
+msgstr "Ваш SMTP-хост KingSMTP. По умолчанию «kingmailer.org»"
+
+#: includes/options-page.php:189
+#: includes/options-page.php:206
+#: includes/options-page.php:223
+#: includes/options-page.php:240
+msgid "Only valid for use with SMTP."
+msgstr "Применимо только при использовании SMTP."
+
+#: includes/options-page.php:195
+msgid "Username"
+msgstr "Имя пользователя"
+
+#: includes/options-page.php:204
+msgid "Your KingSMTP SMTP username."
+msgstr "Ваше имя пользователя SMTP в KingSMTP."
+
+#: includes/options-page.php:212
+msgid "Password"
+msgstr "Пароль"
+
+#: includes/options-page.php:221
+msgid "Your KingSMTP SMTP password that goes with the above username."
+msgstr "Пароль SMTP KingSMTP для указанного выше имени пользователя."
+
+#: includes/options-page.php:229
+msgid "Port number"
+msgstr "Номер порта"
+
+#: includes/options-page.php:238
+msgid "Specify which port to use for SMTP mailing. KingSMTP only allows for standard SMTP ports (25, 465, and 587). Defaults to \"587\""
+msgstr "Укажите порт для SMTP-рассылки. KingSMTP поддерживает только стандартные SMTP-порты (25, 465 и 587). По умолчанию «587»"
+
+#: includes/options-page.php:263
+msgid "Please click <code>Save Changes</code> before attempting to test the configuration."
+msgstr "Нажмите <code>Сохранить изменения</code> перед тестированием конфигурации."
+
+#: includes/options-page.php:269
+#: includes/tabs/alerts.php:39
+#: includes/tabs/general.php:91
+#: includes/tabs/settings.php:39
+msgid "Save Changes"
+msgstr "Сохранить изменения"
+
+#: includes/options-page.php:274
+msgid "Send Test Mail"
+msgstr "Отправить тестовое письмо"
+
+#: includes/tabs/about.php:8
+msgid "King SMTP is 100% Free"
+msgstr "King SMTP полностью бесплатен"
+
+#: includes/tabs/about.php:9
+msgid "Everything you see in this plugin is completely free. No hidden upgrades, no premium tiers, no upsells."
+msgstr "Всё, что вы видите в этом плагине, полностью бесплатно. Без скрытых обновлений, без премиум-уровней, без допродаж."
+
+#: includes/tabs/about.php:13
+msgid "Email logging — free"
+msgstr "Журнал писем — бесплатно"
+
+#: includes/tabs/about.php:14
+msgid "Alerts &amp; notifications — free"
+msgstr "Оповещения и уведомления — бесплатно"
+
+#: includes/tabs/about.php:15
+msgid "15+ SMTP providers — free"
+msgstr "15+ SMTP-провайдеров — бесплатно"
+
+#: includes/tabs/about.php:24
+msgid "We believe powerful email tools should be accessible to everyone."
+msgstr "Мы считаем, что мощные почтовые инструменты должны быть доступны каждому."
+
+#: includes/tabs/about.php:28
+msgid "Powered by KingSMTP"
+msgstr "На основе KingSMTP"
+
+#: includes/tabs/about.php:31
+msgid "King SMTP is built and maintained by the team behind %s — a privacy-first SMTP provider that accepts crypto payments with no KYC required."
+msgstr "King SMTP создан и поддерживается командой %s — SMTP-провайдером с приоритетом конфиденциальности, принимающим криптовалютные платежи без KYC."
+
+#: includes/tabs/about.php:37
+msgid "Support"
+msgstr "Поддержка"
+
+#: includes/tabs/about.php:40
+msgid "Need support or want to report a bug? Email %1$s or find us on Telegram at %2$s."
+msgstr "Нужна поддержка или хотите сообщить об ошибке? Напишите на %1$s или найдите нас в Telegram по адресу %2$s."
+
+#: includes/tabs/alerts.php:9
+msgid "Get notified when email delivery fails."
+msgstr "Получайте уведомления при сбое доставки писем."
+
+#: includes/tabs/alerts.php:17
+msgid "Email Alerts"
+msgstr "Почтовые оповещения"
+
+#: includes/tabs/alerts.php:18
+msgid "Receive an email when delivery fails."
+msgstr "Получайте письмо при сбое доставки."
+
+#: includes/tabs/blacklist.php:35
+msgid "Check if your sending IP address is listed on major email blacklists (DNSBLs). Being listed can cause emails to be rejected or marked as spam."
+msgstr "Проверьте, не включён ли ваш IP-адрес отправки в основные чёрные списки почты (DNSBL). Включение в чёрный список может привести к отклонению писем или их пометке как спам."
+
+#: includes/tabs/blacklist.php:43
+msgid "This Server"
+msgstr "Этот сервер"
+
+#: includes/tabs/blacklist.php:56
+msgid "Run Blacklist Check"
+msgstr "Запустить проверку чёрного списка"
+
+#: includes/tabs/blacklist.php:57
+msgid "Checking %d listsâ¦"
+msgstr "Проверка %d списков…"
+
+#: includes/tabs/blacklist.php:66
+msgid "Blacklist"
+msgstr "Чёрный список"
+
+#: includes/tabs/blacklist.php:67
+#: includes/tabs/email-log.php:40
+#: includes/tabs/email-log.php:144
+msgid "Status"
+msgstr "Статус"
+
+#: includes/tabs/blacklist.php:68
+msgid "Response"
+msgstr "Ответ"
+
+#: includes/tabs/email-log.php:35
+msgid "Back to Email Log"
+msgstr "Назад к журналу писем"
+
+#: includes/tabs/email-log.php:39
+#: includes/tabs/email-log.php:140
+msgid "Date &amp; Time"
+msgstr "Дата и время"
+
+#: includes/tabs/email-log.php:42
+#: includes/tabs/email-log.php:118
+#: includes/tabs/email-log.php:169
+#: includes/tabs/email-log.php:171
+#: includes/tabs/email-log.php:199
+msgid "Sent"
+msgstr "Отправлено"
+
+#: includes/tabs/email-log.php:45
+#: includes/tabs/email-log.php:174
+#: includes/tabs/email-log.php:201
+msgid "Retrying"
+msgstr "Повтор"
+
+#: includes/tabs/email-log.php:46
+msgid "(Attempt %1$d/%2$d)"
+msgstr "(Попытка %1$d из %2$d)"
+
+#: includes/tabs/email-log.php:48
+#: includes/tabs/email-log.php:119
+#: includes/tabs/email-log.php:176
+#: includes/tabs/email-log.php:203
+msgid "Failed"
+msgstr "Ошибка"
+
+#: includes/tabs/email-log.php:51
+#: includes/tabs/email-log.php:141
+#: includes/tabs/email-log.php:207
+msgid "From"
+msgstr "От"
+
+#: includes/tabs/email-log.php:52
+#: includes/tabs/email-log.php:142
+#: includes/tabs/email-log.php:208
+msgid "To"
+msgstr "Кому"
+
+#: includes/tabs/email-log.php:53
+#: includes/tabs/email-log.php:143
+msgid "Subject"
+msgstr "Тема"
+
+#: includes/tabs/email-log.php:55
+msgid "Error"
+msgstr "Ошибка"
+
+#: includes/tabs/email-log.php:58
+msgid "Provider Message ID"
+msgstr "ID сообщения провайдера"
+
+#: includes/tabs/email-log.php:61
+msgid "Retry Attempts"
+msgstr "Попытки повтора"
+
+#: includes/tabs/email-log.php:67
+msgid "Email Body"
+msgstr "Тело письма"
+
+#: includes/tabs/email-log.php:74
+#: includes/tabs/email-log.php:182
+msgid "Resend"
+msgstr "Повторить отправку"
+
+#: includes/tabs/email-log.php:75
+msgid "Delete"
+msgstr "Удалить"
+
+#: includes/tabs/email-log.php:107
+msgid "disabled"
+msgstr "отключено"
+
+#: includes/tabs/email-log.php:107
+msgid "Settings tab"
+msgstr "вкладка Настройки"
+
+#: includes/tabs/email-log.php:115
+msgid "Search by email or subjectâ¦"
+msgstr "Поиск по адресу или теме…"
+
+#: includes/tabs/email-log.php:117
+msgid "All statuses"
+msgstr "Все статусы"
+
+#: includes/tabs/email-log.php:121
+msgid "Filter"
+msgstr "Фильтр"
+
+#: includes/tabs/email-log.php:123
+msgid "Clear"
+msgstr "Очистить"
+
+#: includes/tabs/email-log.php:126
+msgid "Clear All Logs"
+msgstr "Очистить все журналы"
+
+#: includes/tabs/email-log.php:131
+msgid "No emails found matching your search."
+msgstr "Письма по вашему запросу не найдены."
+
+#: includes/tabs/email-log.php:131
+msgid "No emails logged yet. Emails will appear here after they are sent."
+msgstr "Журнал писем пуст. Письма появятся здесь после отправки."
+
+#: includes/tabs/email-log.php:145
+msgid "Actions"
+msgstr "Действия"
+
+#: includes/tabs/email-log.php:163
+msgid "Delivered"
+msgstr "Доставлено"
+
+#: includes/tabs/email-log.php:165
+msgid "Bounced"
+msgstr "Возврат"
+
+#: includes/tabs/email-log.php:167
+msgid "Held/Failed"
+msgstr "Задержано/Ошибка"
+
+#: includes/tabs/email-log.php:181
+msgid "View"
+msgstr "Просмотр"
+
+#: includes/tabs/email-log.php:229
+msgid "email(s) logged total."
+msgstr "писем в журнале всего."
+
+#: includes/tabs/general.php:29
+msgid "Email Provider"
+msgstr "Почтовый провайдер"
+
+#: includes/tabs/general.php:58
+msgid "Sender Details"
+msgstr "Данные отправителя"
+
+#: includes/tabs/general.php:66
+msgid "Your Site Name"
+msgstr "Название вашего сайта"
+
+#: includes/tabs/general.php:82
+msgid "Yes — always use the above From Name & Address"
+msgstr "Да — всегда использовать указанные имя и адрес отправителя"
+
+#: includes/tabs/general.php:83
+msgid "No — use whatever the plugin/theme sets"
+msgstr "Нет — использовать значения плагина/темы"
+
+#: includes/tabs/settings.php:13
+msgid "Email Logging"
+msgstr "Журналирование писем"
+
+#: includes/tabs/settings.php:14
+msgid "Log all sent emails (viewable in the Email Log tab). Logs to-address, subject, status, errors, and message body for resend functionality."
+msgstr "Записывать все отправленные письма (просматривается на вкладке журнала писем). Записывает адрес получателя, тему, статус, ошибки и тело письма для функции повторной отправки."
+
+#: includes/tabs/settings.php:27
+msgid "Log Retention"
+msgstr "Хранение журнала"
+
+#: includes/tabs/settings.php:28
+msgid "How long to keep email log entries. Emails older than this are automatically deleted."
+msgstr "Как долго хранить записи журнала писем. Письма старше этого срока автоматически удаляются."
+
+#: includes/tabs/settings.php:34
+msgid "days"
+msgstr "дней"
+
+#: includes/tabs/test.php:7
+msgid "Send a test email to verify your SMTP settings are working correctly."
+msgstr "Отправьте тестовое письмо, чтобы убедиться в правильности настроек SMTP."
+
+#: includes/tabs/test.php:10
+msgid "Send To"
+msgstr "Кому отправить"
+
+#: includes/tabs/test.php:16
+msgid "Send Test Email"
+msgstr "Отправить тестовое письмо"

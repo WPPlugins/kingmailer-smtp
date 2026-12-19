@@ -4,7 +4,7 @@
 	 * Plugin Name:  King SMTP - Email Log & Delivery
 	 * Plugin URI:   https://wordpress.org/plugins/kingmailer-smtp/
 	 * Description:  Send WordPress emails via any SMTP provider. Includes email logging, delivery failure alerts, blacklist monitoring, and detailed per-email diagnostics. Bitcoin SMTP.
-	 * Version:      0.4.8
+	 * Version:      0.4.9
 	 * Requires at least: 3.3
 	 * Author:       Kingmailer
 	 * Author URI:   https://kingsmtp.com
@@ -330,7 +330,7 @@
 
 
 if ( ! defined( 'KINGMAILERCO_SMTP_PLUGIN_VER' ) ) {
-	define( 'KINGMAILERCO_SMTP_PLUGIN_VER', '0.4.8' );
+	define( 'KINGMAILERCO_SMTP_PLUGIN_VER', '0.4.9' );
 }
 
 $kingmailer = new Kingmailer();

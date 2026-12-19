@@ -32,7 +32,7 @@ $server_ip = isset($_SERVER['SERVER_ADDR']) ? $_SERVER['SERVER_ADDR'] : '';
 <div class="km-padded">
 
 	<p style="font-size:0.82rem;color:var(--km-text-muted);margin-bottom:20px;">
-		Check if your sending IP address is listed on major email blacklists (DNSBLs). Being listed can cause emails to be rejected or marked as spam.
+		<?php esc_html_e('Check if your sending IP address is listed on major email blacklists (DNSBLs). Being listed can cause emails to be rejected or marked as spam.', 'kingmailer-smtp'); ?>
 	</p>
 
 	<!-- IP cards -->
@@ -40,7 +40,7 @@ $server_ip = isset($_SERVER['SERVER_ADDR']) ? $_SERVER['SERVER_ADDR'] : '';
 
 <?php if ($server_ip && filter_var($server_ip, FILTER_VALIDATE_IP)) : ?>
 		<div style="background:var(--km-off-white);border:1px solid var(--km-border);border-radius:var(--km-radius-lg);padding:16px 20px;min-width:220px;">
-			<div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--km-text-muted);margin-bottom:6px;">This Server</div>
+			<div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--km-text-muted);margin-bottom:6px;"><?php esc_html_e('This Server', 'kingmailer-smtp'); ?></div>
 			<div style="font-size:0.95rem;font-weight:600;color:var(--km-text-primary);"><?php echo esc_html($server_ip); ?></div>
 		</div>
 		<?php endif; ?>
@@ -53,8 +53,8 @@ $server_ip = isset($_SERVER['SERVER_ADDR']) ? $_SERVER['SERVER_ADDR'] : '';
 			value="<?php echo esc_attr($server_ip ?: $resolved_ip); ?>"
 			placeholder="e.g. 68.183.82.62 or kingsmtp.com"
 			style="max-width:200px;">
-		<button type="button" id="km-bl-check" class="km-btn km-btn-primary">Run Blacklist Check</button>
-		<span id="km-bl-status" style="font-size:0.82rem;color:var(--km-text-muted);display:none;">Checking <?php echo count(array('zen.spamhaus.org','bl.spamcop.net','dnsbl.sorbs.net','b.barracudacentral.org','dnsbl-1.uceprotect.net','psbl.surriel.com','dnsbl.abuse.ch')); ?> lists…</span>
+		<button type="button" id="km-bl-check" class="km-btn km-btn-primary"><?php esc_html_e('Run Blacklist Check', 'kingmailer-smtp'); ?></button>
+		<span id="km-bl-status" style="font-size:0.82rem;color:var(--km-text-muted);display:none;"><?php printf(esc_html__("Checking %d listsâ¦", "kingmailer-smtp"), count(array('zen.spamhaus.org','bl.spamcop.net','dnsbl.sorbs.net','b.barracudacentral.org','dnsbl-1.uceprotect.net','psbl.surriel.com','dnsbl.abuse.ch'))); ?></span>
 	</div>
 
 	<!-- Results -->
@@ -63,9 +63,9 @@ $server_ip = isset($_SERVER['SERVER_ADDR']) ? $_SERVER['SERVER_ADDR'] : '';
 		<table class="km-log-table" id="km-bl-table">
 			<thead>
 				<tr>
-					<th>Blacklist</th>
-					<th>Status</th>
-					<th>Response</th>
+					<th><?php esc_html_e('Blacklist', 'kingmailer-smtp'); ?></th>
+					<th><?php esc_html_e('Status', 'kingmailer-smtp'); ?></th>
+					<th><?php esc_html_e('Response', 'kingmailer-smtp'); ?></th>
 				</tr>
 			</thead>
 			<tbody id="km-bl-tbody"></tbody>

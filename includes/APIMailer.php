@@ -429,9 +429,15 @@ class APIMailer {
 			$this->set_content( $alt_body, 'plain_body');
 		}
 
-		// Set the return path and reply address TODO
+		// Set the return path and reply address
 		$this->set_return_path( $this->phpmailer->From );
-		// $this->set_reply_to( $this->phpmailer->getReplyToAddresses() );
+		// getReplyToAddresses() returns an array keyed by email => array( email, name ),
+		// so pull the first entry and pass its parts to set_reply_to().
+		$reply_to_addresses = $this->phpmailer->getReplyToAddresses();
+		if ( ! empty( $reply_to_addresses ) ) {
+			$first = reset( $reply_to_addresses );
+			$this->set_reply_to( $first[0], isset( $first[1] ) ? $first[1] : '' );
+		}
 
 		/*
 		 * In some cases we will need to modify the internal structure

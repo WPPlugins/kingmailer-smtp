@@ -36,13 +36,13 @@ class KingmailerAdmin extends Kingmailer
 		register_activation_hook($this->plugin_file, array(&$this, 'on_activate'));
 
 		$this->tabs = array(
-			'email-log' => 'Email Log',
-			'general'   => 'General',
-			'alerts'    => 'Alerts',
-			'test'      => 'Test Email',
-			'blacklist' => 'Blacklist Monitor',
-			'settings'  => 'Settings',
-			'about'     => 'About',
+			'email-log' => __('Email Log', 'kingmailer-smtp'),
+			'general'   => __('General', 'kingmailer-smtp'),
+			'alerts'    => __('Alerts', 'kingmailer-smtp'),
+			'test'      => __('Test Email', 'kingmailer-smtp'),
+			'blacklist' => __('Blacklist Monitor', 'kingmailer-smtp'),
+			'settings'  => __('Settings', 'kingmailer-smtp'),
+			'about'     => __('About', 'kingmailer-smtp'),
 		);
 
 		if (!defined('KINGMAILER_USEAPI') || !KINGMAILER_USEAPI) {

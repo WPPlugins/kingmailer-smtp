@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) exit;
 	<?php settings_fields('kingmailer-smtp'); ?>
 
 	<div class="km-padded">
-		<p style="font-size:0.82rem;color:var(--km-text-muted);margin-bottom:16px;">Get notified when email delivery fails.</p>
+		<p style="font-size:0.82rem;color:var(--km-text-muted);margin-bottom:16px;"><?php esc_html_e('Get notified when email delivery fails.', 'kingmailer-smtp'); ?></p>
 
 		<div class="km-alert-grid">
 
@@ -14,8 +14,8 @@ if (!defined('ABSPATH')) exit;
 			<div class="km-alert-card">
 				<div class="km-alert-card-header">
 					<div class="km-alert-card-info">
-						<h4>Email Alerts</h4>
-						<p>Receive an email when delivery fails.</p>
+						<h4><?php esc_html_e('Email Alerts', 'kingmailer-smtp'); ?></h4>
+						<p><?php esc_html_e('Receive an email when delivery fails.', 'kingmailer-smtp'); ?></p>
 					</div>
 					<label class="km-toggle">
 						<input type="hidden" name="kingmailer-smtp[alert-enabled]" value="0">
@@ -36,7 +36,7 @@ if (!defined('ABSPATH')) exit;
 		</div>
 
 		<div class="km-btn-actions">
-			<input type="submit" class="km-btn km-btn-primary" value="Save Changes">
+			<input type="submit" class="km-btn km-btn-primary" value="<?php esc_attr_e('Save Changes', 'kingmailer-smtp'); ?>">
 		</div>
 	</div>
 </form>

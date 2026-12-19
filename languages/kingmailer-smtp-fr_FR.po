@@ -1,0 +1,467 @@
+# Copyright (C) 2026 Kingmailer
+# This file is distributed under the same license as the King SMTP - Email Log & Delivery plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: King SMTP - Email Log & Delivery 0.4.8\n"
+"PO-Revision-Date: 2026-05-28T00:00:00+00:00\n"
+"Last-Translator: KingSMTP <info@kingsmtp.com>\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: KingSMTP\n"
+"X-Domain: kingmailer-smtp\n"
+
+#. Plugin Name of the plugin
+msgid "King SMTP - Email Log & Delivery"
+msgstr "King SMTP - Journal des e-mails et livraison"
+
+#. Description of the plugin
+msgid "Send WordPress emails via any SMTP provider. Includes email logging, delivery failure alerts, blacklist monitoring, and detailed per-email diagnostics. Bitcoin SMTP."
+msgstr "Envoyez des e-mails WordPress via n'importe quel fournisseur SMTP. Comprend la journalisation des e-mails, les alertes d'échec de livraison, la surveillance des listes noires et des diagnostics détaillés. SMTP Bitcoin."
+
+#: includes/admin.php:39
+msgid "Email Log"
+msgstr "Journal des e-mails"
+
+#: includes/admin.php:40
+msgid "General"
+msgstr "Général"
+
+#: includes/admin.php:41
+msgid "Alerts"
+msgstr "Alertes"
+
+#: includes/admin.php:42
+msgid "Test Email"
+msgstr "E-mail de test"
+
+#: includes/admin.php:43
+msgid "Blacklist Monitor"
+msgstr "Surveillance des listes noires"
+
+#: includes/admin.php:44
+#: includes/admin.php:198
+msgid "Settings"
+msgstr "Paramètres"
+
+#: includes/admin.php:45
+msgid "About"
+msgstr "À propos"
+
+#: includes/admin.php:157
+#: includes/admin.php:158
+#: includes/admin.php:211
+msgid "King SMTP"
+msgstr "King SMTP"
+
+#: includes/admin.php:280
+msgid "King SMTP is not configured yet. <a href=\"%s\">Set up your email provider</a> to start sending."
+msgstr "King SMTP n'est pas encore configuré. <a href=\"%s\">Configurez votre fournisseur d'e-mail</a> pour commencer à envoyer."
+
+#: includes/options-page.php:27
+msgid "KingSMTP (formerly known as Kingmailer)"
+msgstr "KingSMTP (anciennement connu sous le nom de Kingmailer)"
+
+#: includes/options-page.php:34
+msgid "A <a href=\"%1$s\" target=\"%2$s\">KingSMTP</a> or a Postal installation account, is required to use this plugin."
+msgstr "Un compte <a href=\"%1$s\" target=\"%2$s\">KingSMTP</a> ou une installation Postal est requis pour utiliser ce plugin."
+
+#: includes/options-page.php:46
+msgid "Configuration"
+msgstr "Configuration"
+
+#: includes/options-page.php:53
+msgid "Your Domain"
+msgstr "Votre domaine"
+
+#: includes/options-page.php:65
+msgid "The domain you have added in your KingSMTP-account. Visit <a href=\"%1$s\" target=\"%2$s\">kingsmtp.com</a> to sign up for an account."
+msgstr "Le domaine que vous avez ajouté dans votre compte KingSMTP. Visitez <a href=\"%1$s\" target=\"%2$s\">kingsmtp.com</a> pour créer un compte."
+
+#: includes/options-page.php:80
+#: includes/tabs/general.php:61
+msgid "From Name"
+msgstr "Nom de l'expéditeur"
+
+#: includes/options-page.php:90
+msgid "The \"User Name\" part of the sender information. This can be your domain name."
+msgstr "La partie \"Nom d'utilisateur\" des informations sur l'expéditeur. Il peut s'agir de votre nom de domaine."
+
+#: includes/options-page.php:97
+#: includes/tabs/general.php:70
+msgid "From Address"
+msgstr "Adresse de l'expéditeur"
+
+#: includes/options-page.php:108
+msgid "The &lt;info@example.com&gt; part of the sender information. This address will appear as the `From` address on sent mail. <strong>It is recommended that the @mydomain portion matches your KingSMTP sending domain.</strong>"
+msgstr "La partie &lt;info@example.com&gt; des informations sur l'expéditeur. Cette adresse apparaîtra comme adresse «De» dans les e-mails envoyés. <strong>Il est recommandé que la partie @mondomaine corresponde à votre domaine d'envoi KingSMTP.</strong>"
+
+#: includes/options-page.php:115
+#: includes/tabs/general.php:79
+msgid "Override \"From\" Details"
+msgstr "Remplacer les informations «De»"
+
+#: includes/options-page.php:119
+#: includes/options-page.php:137
+msgid "Yes"
+msgstr "Oui"
+
+#: includes/options-page.php:120
+#: includes/options-page.php:138
+msgid "No"
+msgstr "Non"
+
+#: includes/options-page.php:124
+msgid "If enabled, all emails will be sent with the above <code>From Name</code> and <code>From Address</code>, regardless of values set by other plugins. Useful for cases where other plugins don't play nice with our settings. Defaults to \"Yes\"."
+msgstr "Si activé, tous les e-mails seront envoyés avec le <code>Nom de l'expéditeur</code> et l'<code>Adresse de l'expéditeur</code> ci-dessus, indépendamment des valeurs définies par d'autres plugins. Utile lorsque d'autres plugins ne s'accordent pas avec nos paramètres. Par défaut «Oui»."
+
+#: includes/options-page.php:133
+msgid "Use HTTP API"
+msgstr "Utiliser l'API HTTP"
+
+#: includes/options-page.php:142
+msgid "Set this to \"No\" if your server cannot make outbound HTTP connections or if emails are not being delivered. \"No\" will cause this plugin to use SMTP. Defaults to \"Yes\"."
+msgstr "Définissez sur «Non» si votre serveur ne peut pas effectuer de connexions HTTP sortantes ou si les e-mails ne sont pas livrés. «Non» obligera ce plugin à utiliser SMTP. Par défaut «Oui»."
+
+#: includes/options-page.php:149
+msgid "API-host"
+msgstr "Hôte API"
+
+#: includes/options-page.php:158
+msgid "Your KingSMTP or Postal API-host. Default at \"kingmailer.org\""
+msgstr "Votre hôte API KingSMTP ou Postal. Par défaut «kingmailer.org»"
+
+#: includes/options-page.php:164
+msgid "API Key"
+msgstr "Clé API"
+
+#: includes/options-page.php:172
+msgid "Your KingSMTP API key. Create an API by visiting the credentials section in your KingSMTP-account or Postal installation account."
+msgstr "Votre clé API KingSMTP. Créez une API en visitant la section des identifiants dans votre compte KingSMTP ou Postal."
+
+#: includes/options-page.php:178
+msgid "SMTP-host"
+msgstr "Hôte SMTP"
+
+#: includes/options-page.php:187
+msgid "Your KingSMTP SMTP-host. Default at \"kingmailer.org\""
+msgstr "Votre hôte SMTP KingSMTP. Par défaut «kingmailer.org»"
+
+#: includes/options-page.php:189
+#: includes/options-page.php:206
+#: includes/options-page.php:223
+#: includes/options-page.php:240
+msgid "Only valid for use with SMTP."
+msgstr "Valable uniquement avec SMTP."
+
+#: includes/options-page.php:195
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+#: includes/options-page.php:204
+msgid "Your KingSMTP SMTP username."
+msgstr "Votre nom d'utilisateur SMTP KingSMTP."
+
+#: includes/options-page.php:212
+msgid "Password"
+msgstr "Mot de passe"
+
+#: includes/options-page.php:221
+msgid "Your KingSMTP SMTP password that goes with the above username."
+msgstr "Votre mot de passe SMTP KingSMTP correspondant au nom d'utilisateur ci-dessus."
+
+#: includes/options-page.php:229
+msgid "Port number"
+msgstr "Numéro de port"
+
+#: includes/options-page.php:238
+msgid "Specify which port to use for SMTP mailing. KingSMTP only allows for standard SMTP ports (25, 465, and 587). Defaults to \"587\""
+msgstr "Spécifiez le port à utiliser pour l'envoi SMTP. KingSMTP n'autorise que les ports SMTP standard (25, 465 et 587). Par défaut «587»"
+
+#: includes/options-page.php:263
+msgid "Please click <code>Save Changes</code> before attempting to test the configuration."
+msgstr "Veuillez cliquer sur <code>Enregistrer les modifications</code> avant de tester la configuration."
+
+#: includes/options-page.php:269
+#: includes/tabs/alerts.php:39
+#: includes/tabs/general.php:91
+#: includes/tabs/settings.php:39
+msgid "Save Changes"
+msgstr "Enregistrer les modifications"
+
+#: includes/options-page.php:274
+msgid "Send Test Mail"
+msgstr "Envoyer un e-mail de test"
+
+#: includes/tabs/about.php:8
+msgid "King SMTP is 100% Free"
+msgstr "King SMTP est 100% gratuit"
+
+#: includes/tabs/about.php:9
+msgid "Everything you see in this plugin is completely free. No hidden upgrades, no premium tiers, no upsells."
+msgstr "Tout ce que vous voyez dans ce plugin est entièrement gratuit. Pas de mises à niveau cachées, pas de niveaux premium, pas de ventes additionnelles."
+
+#: includes/tabs/about.php:13
+msgid "Email logging — free"
+msgstr "Journal des e-mails — gratuit"
+
+#: includes/tabs/about.php:14
+msgid "Alerts &amp; notifications — free"
+msgstr "Alertes et notifications — gratuit"
+
+#: includes/tabs/about.php:15
+msgid "15+ SMTP providers — free"
+msgstr "15+ fournisseurs SMTP — gratuit"
+
+#: includes/tabs/about.php:24
+msgid "We believe powerful email tools should be accessible to everyone."
+msgstr "Nous croyons que des outils d'e-mail puissants devraient être accessibles à tous."
+
+#: includes/tabs/about.php:28
+msgid "Powered by KingSMTP"
+msgstr "Propulsé par KingSMTP"
+
+#: includes/tabs/about.php:31
+msgid "King SMTP is built and maintained by the team behind %s — a privacy-first SMTP provider that accepts crypto payments with no KYC required."
+msgstr "King SMTP est construit et maintenu par l'équipe derrière %s — un fournisseur SMTP axé sur la confidentialité qui accepte les paiements en crypto-monnaie sans KYC."
+
+#: includes/tabs/about.php:37
+msgid "Support"
+msgstr "Assistance"
+
+#: includes/tabs/about.php:40
+msgid "Need support or want to report a bug? Email %1$s or find us on Telegram at %2$s."
+msgstr "Besoin d'aide ou vous souhaitez signaler un bug ? Envoyez un e-mail à %1$s ou retrouvez-nous sur Telegram à %2$s."
+
+#: includes/tabs/alerts.php:9
+msgid "Get notified when email delivery fails."
+msgstr "Recevez une notification lorsque la livraison d'un e-mail échoue."
+
+#: includes/tabs/alerts.php:17
+msgid "Email Alerts"
+msgstr "Alertes e-mail"
+
+#: includes/tabs/alerts.php:18
+msgid "Receive an email when delivery fails."
+msgstr "Recevez un e-mail lorsque la livraison échoue."
+
+#: includes/tabs/blacklist.php:35
+msgid "Check if your sending IP address is listed on major email blacklists (DNSBLs). Being listed can cause emails to be rejected or marked as spam."
+msgstr "Vérifiez si votre adresse IP d'envoi est répertoriée sur les principales listes noires d'e-mails (DNSBL). Être répertorié peut entraîner le rejet ou le classement en spam des e-mails."
+
+#: includes/tabs/blacklist.php:43
+msgid "This Server"
+msgstr "Ce serveur"
+
+#: includes/tabs/blacklist.php:56
+msgid "Run Blacklist Check"
+msgstr "Lancer la vérification des listes noires"
+
+#: includes/tabs/blacklist.php:57
+msgid "Checking %d listsâ¦"
+msgstr "Vérification de %d listes…"
+
+#: includes/tabs/blacklist.php:66
+msgid "Blacklist"
+msgstr "Liste noire"
+
+#: includes/tabs/blacklist.php:67
+#: includes/tabs/email-log.php:40
+#: includes/tabs/email-log.php:144
+msgid "Status"
+msgstr "Statut"
+
+#: includes/tabs/blacklist.php:68
+msgid "Response"
+msgstr "Réponse"
+
+#: includes/tabs/email-log.php:35
+msgid "Back to Email Log"
+msgstr "Retour au journal des e-mails"
+
+#: includes/tabs/email-log.php:39
+#: includes/tabs/email-log.php:140
+msgid "Date &amp; Time"
+msgstr "Date et heure"
+
+#: includes/tabs/email-log.php:42
+#: includes/tabs/email-log.php:118
+#: includes/tabs/email-log.php:169
+#: includes/tabs/email-log.php:171
+#: includes/tabs/email-log.php:199
+msgid "Sent"
+msgstr "Envoyé"
+
+#: includes/tabs/email-log.php:45
+#: includes/tabs/email-log.php:174
+#: includes/tabs/email-log.php:201
+msgid "Retrying"
+msgstr "Nouvel essai"
+
+#: includes/tabs/email-log.php:46
+msgid "(Attempt %1$d/%2$d)"
+msgstr "(Tentative %1$d/%2$d)"
+
+#: includes/tabs/email-log.php:48
+#: includes/tabs/email-log.php:119
+#: includes/tabs/email-log.php:176
+#: includes/tabs/email-log.php:203
+msgid "Failed"
+msgstr "Échec"
+
+#: includes/tabs/email-log.php:51
+#: includes/tabs/email-log.php:141
+#: includes/tabs/email-log.php:207
+msgid "From"
+msgstr "De"
+
+#: includes/tabs/email-log.php:52
+#: includes/tabs/email-log.php:142
+#: includes/tabs/email-log.php:208
+msgid "To"
+msgstr "À"
+
+#: includes/tabs/email-log.php:53
+#: includes/tabs/email-log.php:143
+msgid "Subject"
+msgstr "Objet"
+
+#: includes/tabs/email-log.php:55
+msgid "Error"
+msgstr "Erreur"
+
+#: includes/tabs/email-log.php:58
+msgid "Provider Message ID"
+msgstr "ID du message du fournisseur"
+
+#: includes/tabs/email-log.php:61
+msgid "Retry Attempts"
+msgstr "Tentatives de renvoi"
+
+#: includes/tabs/email-log.php:67
+msgid "Email Body"
+msgstr "Corps de l'e-mail"
+
+#: includes/tabs/email-log.php:74
+#: includes/tabs/email-log.php:182
+msgid "Resend"
+msgstr "Renvoyer"
+
+#: includes/tabs/email-log.php:75
+msgid "Delete"
+msgstr "Supprimer"
+
+#: includes/tabs/email-log.php:107
+msgid "disabled"
+msgstr "désactivé"
+
+#: includes/tabs/email-log.php:107
+msgid "Settings tab"
+msgstr "onglet Paramètres"
+
+#: includes/tabs/email-log.php:115
+msgid "Search by email or subjectâ¦"
+msgstr "Rechercher par e-mail ou objet…"
+
+#: includes/tabs/email-log.php:117
+msgid "All statuses"
+msgstr "Tous les statuts"
+
+#: includes/tabs/email-log.php:121
+msgid "Filter"
+msgstr "Filtrer"
+
+#: includes/tabs/email-log.php:123
+msgid "Clear"
+msgstr "Effacer"
+
+#: includes/tabs/email-log.php:126
+msgid "Clear All Logs"
+msgstr "Effacer tous les journaux"
+
+#: includes/tabs/email-log.php:131
+msgid "No emails found matching your search."
+msgstr "Aucun e-mail trouvé correspondant à votre recherche."
+
+#: includes/tabs/email-log.php:131
+msgid "No emails logged yet. Emails will appear here after they are sent."
+msgstr "Aucun e-mail enregistré pour le moment. Les e-mails apparaîtront ici après leur envoi."
+
+#: includes/tabs/email-log.php:145
+msgid "Actions"
+msgstr "Actions"
+
+#: includes/tabs/email-log.php:163
+msgid "Delivered"
+msgstr "Livré"
+
+#: includes/tabs/email-log.php:165
+msgid "Bounced"
+msgstr "Rejeté"
+
+#: includes/tabs/email-log.php:167
+msgid "Held/Failed"
+msgstr "Bloqué/Échec"
+
+#: includes/tabs/email-log.php:181
+msgid "View"
+msgstr "Voir"
+
+#: includes/tabs/email-log.php:229
+msgid "email(s) logged total."
+msgstr "e-mail(s) enregistré(s) au total."
+
+#: includes/tabs/general.php:29
+msgid "Email Provider"
+msgstr "Fournisseur d'e-mail"
+
+#: includes/tabs/general.php:58
+msgid "Sender Details"
+msgstr "Détails de l'expéditeur"
+
+#: includes/tabs/general.php:66
+msgid "Your Site Name"
+msgstr "Nom de votre site"
+
+#: includes/tabs/general.php:82
+msgid "Yes — always use the above From Name & Address"
+msgstr "Oui — toujours utiliser le nom et l'adresse de l'expéditeur ci-dessus"
+
+#: includes/tabs/general.php:83
+msgid "No — use whatever the plugin/theme sets"
+msgstr "Non — utiliser ce que le plugin/thème définit"
+
+#: includes/tabs/settings.php:13
+msgid "Email Logging"
+msgstr "Journalisation des e-mails"
+
+#: includes/tabs/settings.php:14
+msgid "Log all sent emails (viewable in the Email Log tab). Logs to-address, subject, status, errors, and message body for resend functionality."
+msgstr "Enregistrer tous les e-mails envoyés (visible dans l'onglet Journal des e-mails). Enregistre l'adresse de destination, l'objet, le statut, les erreurs et le corps du message pour la fonctionnalité de renvoi."
+
+#: includes/tabs/settings.php:27
+msgid "Log Retention"
+msgstr "Conservation des journaux"
+
+#: includes/tabs/settings.php:28
+msgid "How long to keep email log entries. Emails older than this are automatically deleted."
+msgstr "Durée de conservation des entrées du journal des e-mails. Les e-mails plus anciens sont automatiquement supprimés."
+
+#: includes/tabs/settings.php:34
+msgid "days"
+msgstr "jours"
+
+#: includes/tabs/test.php:7
+msgid "Send a test email to verify your SMTP settings are working correctly."
+msgstr "Envoyez un e-mail de test pour vérifier que vos paramètres SMTP fonctionnent correctement."
+
+#: includes/tabs/test.php:10
+msgid "Send To"
+msgstr "Envoyer à"
+
+#: includes/tabs/test.php:16
+msgid "Send Test Email"
+msgstr "Envoyer un e-mail de test"

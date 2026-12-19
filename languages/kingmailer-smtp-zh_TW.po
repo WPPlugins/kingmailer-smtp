@@ -1,0 +1,468 @@
+# Copyright (C) 2026 Kingmailer
+# This file is distributed under the same license as the King SMTP - Email Log & Delivery plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: King SMTP - Email Log & Delivery 0.4.8\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/kingmailer-smtp\n"
+"PO-Revision-Date: 2026-05-28T00:00:00+00:00\n"
+"Last-Translator: KingSMTP <info@kingsmtp.com>\n"
+"Language-Team: Chinese (Traditional)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: KingSMTP\n"
+"X-Domain: kingmailer-smtp\n"
+
+#. Plugin Name of the plugin
+msgid "King SMTP - Email Log & Delivery"
+msgstr "King SMTP - 郵件記錄與傳送"
+
+#. Description of the plugin
+msgid "Send WordPress emails via any SMTP provider. Includes email logging, delivery failure alerts, blacklist monitoring, and detailed per-email diagnostics. Bitcoin SMTP."
+msgstr "透過任意 SMTP 提供商傳送 WordPress 郵件。包含郵件記錄、傳送失敗提醒、黑名單監控和詳細的每封郵件診斷。比特幣 SMTP。"
+
+#: includes/admin.php:39
+msgid "Email Log"
+msgstr "郵件記錄"
+
+#: includes/admin.php:40
+msgid "General"
+msgstr "一般"
+
+#: includes/admin.php:41
+msgid "Alerts"
+msgstr "提醒"
+
+#: includes/admin.php:42
+msgid "Test Email"
+msgstr "測試郵件"
+
+#: includes/admin.php:43
+msgid "Blacklist Monitor"
+msgstr "黑名單監控"
+
+#: includes/admin.php:44
+#: includes/admin.php:198
+msgid "Settings"
+msgstr "設定"
+
+#: includes/admin.php:45
+msgid "About"
+msgstr "關於"
+
+#: includes/admin.php:157
+#: includes/admin.php:158
+#: includes/admin.php:211
+msgid "King SMTP"
+msgstr "King SMTP"
+
+#: includes/admin.php:280
+msgid "King SMTP is not configured yet. <a href=\"%s\">Set up your email provider</a> to start sending."
+msgstr "King SMTP 尚未設定。<a href=\"%s\">設定您的郵件提供商</a>開始傳送。"
+
+#: includes/options-page.php:27
+msgid "KingSMTP (formerly known as Kingmailer)"
+msgstr "KingSMTP（原名 Kingmailer）"
+
+#: includes/options-page.php:34
+msgid "A <a href=\"%1$s\" target=\"%2$s\">KingSMTP</a> or a Postal installation account, is required to use this plugin."
+msgstr "使用此外掛程式需要 <a href=\"%1$s\" target=\"%2$s\">KingSMTP</a> 或 Postal 安裝帳號。"
+
+#: includes/options-page.php:46
+msgid "Configuration"
+msgstr "設定"
+
+#: includes/options-page.php:53
+msgid "Your Domain"
+msgstr "您的網域"
+
+#: includes/options-page.php:65
+msgid "The domain you have added in your KingSMTP-account. Visit <a href=\"%1$s\" target=\"%2$s\">kingsmtp.com</a> to sign up for an account."
+msgstr "您在 KingSMTP 帳號中新增的網域。造訪 <a href=\"%1$s\" target=\"%2$s\">kingsmtp.com</a> 註冊帳號。"
+
+#: includes/options-page.php:80
+#: includes/tabs/general.php:61
+msgid "From Name"
+msgstr "寄件者名稱"
+
+#: includes/options-page.php:90
+msgid "The \"User Name\" part of the sender information. This can be your domain name."
+msgstr "寄件者資訊中的「使用者名稱」部分。可以是您的網域名稱。"
+
+#: includes/options-page.php:97
+#: includes/tabs/general.php:70
+msgid "From Address"
+msgstr "寄件者地址"
+
+#: includes/options-page.php:108
+msgid "The &lt;info@example.com&gt; part of the sender information. This address will appear as the `From` address on sent mail. <strong>It is recommended that the @mydomain portion matches your KingSMTP sending domain.</strong>"
+msgstr "寄件者資訊中的 &lt;info@example.com&gt; 部分。此地址將顯示為已傳送郵件的「寄件者」地址。<strong>建議 @mydomain 部分與您的 KingSMTP 傳送網域一致。</strong>"
+
+#: includes/options-page.php:115
+#: includes/tabs/general.php:79
+msgid "Override \"From\" Details"
+msgstr "覆寫「寄件者」資訊"
+
+#: includes/options-page.php:119
+#: includes/options-page.php:137
+msgid "Yes"
+msgstr "是"
+
+#: includes/options-page.php:120
+#: includes/options-page.php:138
+msgid "No"
+msgstr "否"
+
+#: includes/options-page.php:124
+msgid "If enabled, all emails will be sent with the above <code>From Name</code> and <code>From Address</code>, regardless of values set by other plugins. Useful for cases where other plugins don't play nice with our settings. Defaults to \"Yes\"."
+msgstr "啟用後，所有郵件將使用上述 <code>寄件者名稱</code> 和 <code>寄件者地址</code> 傳送，忽略其他外掛程式設定的值。適用於其他外掛程式與本外掛程式設定不相容的情況。預設為「是」。"
+
+#: includes/options-page.php:133
+msgid "Use HTTP API"
+msgstr "使用 HTTP API"
+
+#: includes/options-page.php:142
+msgid "Set this to \"No\" if your server cannot make outbound HTTP connections or if emails are not being delivered. \"No\" will cause this plugin to use SMTP. Defaults to \"Yes\"."
+msgstr "如果您的伺服器無法進行對外 HTTP 連線或郵件未能傳送，請將此設定為「否」。「否」將使外掛程式使用 SMTP。預設為「是」。"
+
+#: includes/options-page.php:149
+msgid "API-host"
+msgstr "API 主機"
+
+#: includes/options-page.php:158
+msgid "Your KingSMTP or Postal API-host. Default at \"kingmailer.org\""
+msgstr "您的 KingSMTP 或 Postal API 主機。預設為「kingmailer.org」"
+
+#: includes/options-page.php:164
+msgid "API Key"
+msgstr "API 金鑰"
+
+#: includes/options-page.php:172
+msgid "Your KingSMTP API key. Create an API by visiting the credentials section in your KingSMTP-account or Postal installation account."
+msgstr "您的 KingSMTP API 金鑰。在您的 KingSMTP 帳號或 Postal 安裝帳號的憑證部分建立 API。"
+
+#: includes/options-page.php:178
+msgid "SMTP-host"
+msgstr "SMTP 主機"
+
+#: includes/options-page.php:187
+msgid "Your KingSMTP SMTP-host. Default at \"kingmailer.org\""
+msgstr "您的 KingSMTP SMTP 主機。預設為「kingmailer.org」"
+
+#: includes/options-page.php:189
+#: includes/options-page.php:206
+#: includes/options-page.php:223
+#: includes/options-page.php:240
+msgid "Only valid for use with SMTP."
+msgstr "僅適用於 SMTP。"
+
+#: includes/options-page.php:195
+msgid "Username"
+msgstr "使用者名稱"
+
+#: includes/options-page.php:204
+msgid "Your KingSMTP SMTP username."
+msgstr "您的 KingSMTP SMTP 使用者名稱。"
+
+#: includes/options-page.php:212
+msgid "Password"
+msgstr "密碼"
+
+#: includes/options-page.php:221
+msgid "Your KingSMTP SMTP password that goes with the above username."
+msgstr "與上述使用者名稱對應的 KingSMTP SMTP 密碼。"
+
+#: includes/options-page.php:229
+msgid "Port number"
+msgstr "連接埠號碼"
+
+#: includes/options-page.php:238
+msgid "Specify which port to use for SMTP mailing. KingSMTP only allows for standard SMTP ports (25, 465, and 587). Defaults to \"587\""
+msgstr "指定 SMTP 郵件傳送使用的連接埠。KingSMTP 僅允許標準 SMTP 連接埠（25、465 和 587）。預設為「587」"
+
+#: includes/options-page.php:263
+msgid "Please click <code>Save Changes</code> before attempting to test the configuration."
+msgstr "請在測試設定前點擊 <code>儲存變更</code>。"
+
+#: includes/options-page.php:269
+#: includes/tabs/alerts.php:39
+#: includes/tabs/general.php:91
+#: includes/tabs/settings.php:39
+msgid "Save Changes"
+msgstr "儲存變更"
+
+#: includes/options-page.php:274
+msgid "Send Test Mail"
+msgstr "傳送測試郵件"
+
+#: includes/tabs/about.php:8
+msgid "King SMTP is 100% Free"
+msgstr "King SMTP 完全免費"
+
+#: includes/tabs/about.php:9
+msgid "Everything you see in this plugin is completely free. No hidden upgrades, no premium tiers, no upsells."
+msgstr "您在此外掛程式中看到的一切均完全免費。沒有隱藏升級、沒有進階版本、沒有追加銷售。"
+
+#: includes/tabs/about.php:13
+msgid "Email logging — free"
+msgstr "郵件記錄 — 免費"
+
+#: includes/tabs/about.php:14
+msgid "Alerts &amp; notifications — free"
+msgstr "提醒與通知 — 免費"
+
+#: includes/tabs/about.php:15
+msgid "15+ SMTP providers — free"
+msgstr "15+ SMTP 提供商 — 免費"
+
+#: includes/tabs/about.php:24
+msgid "We believe powerful email tools should be accessible to everyone."
+msgstr "我們相信強大的郵件工具應該對所有人開放。"
+
+#: includes/tabs/about.php:28
+msgid "Powered by KingSMTP"
+msgstr "由 KingSMTP 提供支援"
+
+#: includes/tabs/about.php:31
+msgid "King SMTP is built and maintained by the team behind %s — a privacy-first SMTP provider that accepts crypto payments with no KYC required."
+msgstr "King SMTP 由 %s 背後的團隊構建和維護——以隱私為優先的 SMTP 提供商，接受加密貨幣付款，無需 KYC 驗證。"
+
+#: includes/tabs/about.php:37
+msgid "Support"
+msgstr "支援"
+
+#: includes/tabs/about.php:40
+msgid "Need support or want to report a bug? Email %1$s or find us on Telegram at %2$s."
+msgstr "需要支援或想回報錯誤？發送郵件至 %1$s 或在 Telegram 上透過 %2$s 聯絡我們。"
+
+#: includes/tabs/alerts.php:9
+msgid "Get notified when email delivery fails."
+msgstr "郵件傳送失敗時收到通知。"
+
+#: includes/tabs/alerts.php:17
+msgid "Email Alerts"
+msgstr "郵件提醒"
+
+#: includes/tabs/alerts.php:18
+msgid "Receive an email when delivery fails."
+msgstr "傳送失敗時接收郵件通知。"
+
+#: includes/tabs/blacklist.php:35
+msgid "Check if your sending IP address is listed on major email blacklists (DNSBLs). Being listed can cause emails to be rejected or marked as spam."
+msgstr "檢查您的傳送 IP 位址是否被列入主要郵件黑名單（DNSBL）。被列入黑名單可能導致郵件被拒絕或標記為垃圾郵件。"
+
+#: includes/tabs/blacklist.php:43
+msgid "This Server"
+msgstr "此伺服器"
+
+#: includes/tabs/blacklist.php:56
+msgid "Run Blacklist Check"
+msgstr "執行黑名單檢查"
+
+#: includes/tabs/blacklist.php:57
+msgid "Checking %d listsâ¦"
+msgstr "正在檢查 %d 個清單…"
+
+#: includes/tabs/blacklist.php:66
+msgid "Blacklist"
+msgstr "黑名單"
+
+#: includes/tabs/blacklist.php:67
+#: includes/tabs/email-log.php:40
+#: includes/tabs/email-log.php:144
+msgid "Status"
+msgstr "狀態"
+
+#: includes/tabs/blacklist.php:68
+msgid "Response"
+msgstr "回應"
+
+#: includes/tabs/email-log.php:35
+msgid "Back to Email Log"
+msgstr "返回郵件記錄"
+
+#: includes/tabs/email-log.php:39
+#: includes/tabs/email-log.php:140
+msgid "Date &amp; Time"
+msgstr "日期和時間"
+
+#: includes/tabs/email-log.php:42
+#: includes/tabs/email-log.php:118
+#: includes/tabs/email-log.php:169
+#: includes/tabs/email-log.php:171
+#: includes/tabs/email-log.php:199
+msgid "Sent"
+msgstr "已傳送"
+
+#: includes/tabs/email-log.php:45
+#: includes/tabs/email-log.php:174
+#: includes/tabs/email-log.php:201
+msgid "Retrying"
+msgstr "重試中"
+
+#: includes/tabs/email-log.php:46
+msgid "(Attempt %1$d/%2$d)"
+msgstr "（第 %1$d/%2$d 次嘗試）"
+
+#: includes/tabs/email-log.php:48
+#: includes/tabs/email-log.php:119
+#: includes/tabs/email-log.php:176
+#: includes/tabs/email-log.php:203
+msgid "Failed"
+msgstr "失敗"
+
+#: includes/tabs/email-log.php:51
+#: includes/tabs/email-log.php:141
+#: includes/tabs/email-log.php:207
+msgid "From"
+msgstr "寄件者"
+
+#: includes/tabs/email-log.php:52
+#: includes/tabs/email-log.php:142
+#: includes/tabs/email-log.php:208
+msgid "To"
+msgstr "收件者"
+
+#: includes/tabs/email-log.php:53
+#: includes/tabs/email-log.php:143
+msgid "Subject"
+msgstr "主旨"
+
+#: includes/tabs/email-log.php:55
+msgid "Error"
+msgstr "錯誤"
+
+#: includes/tabs/email-log.php:58
+msgid "Provider Message ID"
+msgstr "提供商訊息 ID"
+
+#: includes/tabs/email-log.php:61
+msgid "Retry Attempts"
+msgstr "重試次數"
+
+#: includes/tabs/email-log.php:67
+msgid "Email Body"
+msgstr "郵件內文"
+
+#: includes/tabs/email-log.php:74
+#: includes/tabs/email-log.php:182
+msgid "Resend"
+msgstr "重新傳送"
+
+#: includes/tabs/email-log.php:75
+msgid "Delete"
+msgstr "刪除"
+
+#: includes/tabs/email-log.php:107
+msgid "disabled"
+msgstr "已停用"
+
+#: includes/tabs/email-log.php:107
+msgid "Settings tab"
+msgstr "設定標籤頁"
+
+#: includes/tabs/email-log.php:115
+msgid "Search by email or subjectâ¦"
+msgstr "依郵件或主旨搜尋…"
+
+#: includes/tabs/email-log.php:117
+msgid "All statuses"
+msgstr "所有狀態"
+
+#: includes/tabs/email-log.php:121
+msgid "Filter"
+msgstr "篩選"
+
+#: includes/tabs/email-log.php:123
+msgid "Clear"
+msgstr "清除"
+
+#: includes/tabs/email-log.php:126
+msgid "Clear All Logs"
+msgstr "清除所有記錄"
+
+#: includes/tabs/email-log.php:131
+msgid "No emails found matching your search."
+msgstr "未找到與您搜尋相符的郵件。"
+
+#: includes/tabs/email-log.php:131
+msgid "No emails logged yet. Emails will appear here after they are sent."
+msgstr "尚無郵件記錄。郵件傳送後將顯示在此處。"
+
+#: includes/tabs/email-log.php:145
+msgid "Actions"
+msgstr "動作"
+
+#: includes/tabs/email-log.php:163
+msgid "Delivered"
+msgstr "已送達"
+
+#: includes/tabs/email-log.php:165
+msgid "Bounced"
+msgstr "已退信"
+
+#: includes/tabs/email-log.php:167
+msgid "Held/Failed"
+msgstr "被攔截/失敗"
+
+#: includes/tabs/email-log.php:181
+msgid "View"
+msgstr "檢視"
+
+#: includes/tabs/email-log.php:229
+msgid "email(s) logged total."
+msgstr "共記錄封郵件。"
+
+#: includes/tabs/general.php:29
+msgid "Email Provider"
+msgstr "郵件提供商"
+
+#: includes/tabs/general.php:58
+msgid "Sender Details"
+msgstr "寄件者詳細資訊"
+
+#: includes/tabs/general.php:66
+msgid "Your Site Name"
+msgstr "您的網站名稱"
+
+#: includes/tabs/general.php:82
+msgid "Yes — always use the above From Name & Address"
+msgstr "是 — 始終使用上述寄件者名稱和地址"
+
+#: includes/tabs/general.php:83
+msgid "No — use whatever the plugin/theme sets"
+msgstr "否 — 使用外掛程式/佈景主題設定的值"
+
+#: includes/tabs/settings.php:13
+msgid "Email Logging"
+msgstr "郵件記錄設定"
+
+#: includes/tabs/settings.php:14
+msgid "Log all sent emails (viewable in the Email Log tab). Logs to-address, subject, status, errors, and message body for resend functionality."
+msgstr "記錄所有已傳送的郵件（可在郵件記錄標籤頁檢視）。記錄收件地址、主旨、狀態、錯誤和郵件內文以供重送功能使用。"
+
+#: includes/tabs/settings.php:27
+msgid "Log Retention"
+msgstr "記錄保留"
+
+#: includes/tabs/settings.php:28
+msgid "How long to keep email log entries. Emails older than this are automatically deleted."
+msgstr "保留郵件記錄項目的時間。超過此時間的郵件將自動刪除。"
+
+#: includes/tabs/settings.php:34
+msgid "days"
+msgstr "天"
+
+#: includes/tabs/test.php:7
+msgid "Send a test email to verify your SMTP settings are working correctly."
+msgstr "傳送測試郵件以確認您的 SMTP 設定是否正常運作。"
+
+#: includes/tabs/test.php:10
+msgid "Send To"
+msgstr "傳送至"
+
+#: includes/tabs/test.php:16
+msgid "Send Test Email"
+msgstr "傳送測試郵件"

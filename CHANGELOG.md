@@ -1,5 +1,8 @@
 Changelog
 =========
+0.4.9 (2026-08-03)
+* Fix: Reply-To header not forwarded to the API (replies fell back to the From address)
+
 0.3.15 (2025-05-31)
 * Allow users to set the API host
 * Tested with new WP version
