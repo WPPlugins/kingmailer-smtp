@@ -7,7 +7,8 @@
 class KingmailerAdmin extends Kingmailer
 {
 	private $tabs = array();
-	private $plugin_version = '0.4.8';
+	private $plugin_version = '0.5.0';
+	public $hook_suffix = '';
 
 	private $defaults = array(
 		'domain'        => '',
@@ -32,18 +33,10 @@ class KingmailerAdmin extends Kingmailer
 	{
 		Kingmailer::__construct();
 
-		load_plugin_textdomain('kingmailer-smtp', false, 'kingmailer/languages');
 		register_activation_hook($this->plugin_file, array(&$this, 'on_activate'));
 
-		$this->tabs = array(
-			'email-log' => __('Email Log', 'kingmailer-smtp'),
-			'general'   => __('General', 'kingmailer-smtp'),
-			'alerts'    => __('Alerts', 'kingmailer-smtp'),
-			'test'      => __('Test Email', 'kingmailer-smtp'),
-			'blacklist' => __('Blacklist Monitor', 'kingmailer-smtp'),
-			'settings'  => __('Settings', 'kingmailer-smtp'),
-			'about'     => __('About', 'kingmailer-smtp'),
-		);
+		// Translations may only load on or after init (WordPress 6.7+).
+		add_action('init', array(&$this, 'init_i18n'));
 
 		if (!defined('KINGMAILER_USEAPI') || !KINGMAILER_USEAPI) {
 			add_action('admin_init', array(&$this, 'admin_init'));
@@ -56,6 +49,24 @@ class KingmailerAdmin extends Kingmailer
 
 		// Run upgrade routine on every load — safe, only acts when version changes
 		$this->maybe_upgrade();
+	}
+
+	/**
+	 * Load translations and translated tab labels (runs on init).
+	 */
+	public function init_i18n()
+	{
+		load_plugin_textdomain('kingmailer-smtp', false, dirname($this->plugin_basename) . '/languages');
+
+		$this->tabs = array(
+			'email-log' => __('Email Log', 'kingmailer-smtp'),
+			'general'   => __('General', 'kingmailer-smtp'),
+			'alerts'    => __('Alerts', 'kingmailer-smtp'),
+			'test'      => __('Test Email', 'kingmailer-smtp'),
+			'blacklist' => __('Blacklist Monitor', 'kingmailer-smtp'),
+			'settings'  => __('Settings', 'kingmailer-smtp'),
+			'about'     => __('About', 'kingmailer-smtp'),
+		);
 	}
 
 	/**

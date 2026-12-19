@@ -21,9 +21,11 @@
 
 namespace Kingmailer;
 
-// Load PHPMailer class, so we can subclass it.
-if ( ! class_exists( 'PHPMailer', false ) ) {
-	require_once ABSPATH . WPINC . '/class-phpmailer.php';
+// Load PHPMailer 6 (WordPress 5.5+), so we can subclass it.
+if ( ! class_exists( '\PHPMailer\PHPMailer\PHPMailer', false ) ) {
+	require_once ABSPATH . WPINC . '/PHPMailer/PHPMailer.php';
+	require_once ABSPATH . WPINC . '/PHPMailer/Exception.php';
+	require_once ABSPATH . WPINC . '/PHPMailer/SMTP.php';
 }
 
 if ( ! class_exists( 'MailCatcherInterface', false ) ) {

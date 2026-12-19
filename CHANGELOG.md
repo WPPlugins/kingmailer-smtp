@@ -1,5 +1,12 @@
 Changelog
 =========
+0.5.0 (2026-12-19)
+* Tested with WordPress 7.2
+* Fix: emails sent from WP-CLI (e.g. WP-Cron from the command line) were not delivered
+* Fix: PHP 8.2+ dynamic property deprecation notices
+* Fix: "class-phpmailer.php is deprecated" notice
+* Fix: translations loaded too early (WordPress 6.7+ notice)
+
 0.4.9 (2026-08-03)
 * Fix: Reply-To header not forwarded to the API (replies fell back to the From address)
 

@@ -5,7 +5,7 @@ Contributors: kingmailer, chandersbs, krishnamoniz
 Tags: bitcoin smtp, email log, wordpress smtp, gmail smtp, sendgrid smtp
 Requires at least: 3.3
 Tested up to: 7.2
-Stable tag: 0.4.9
+Stable tag: 0.5.0
 License: GPLv2 or later
 
 Free SMTP and Email Log plugin for WordPress. Connect any SMTP provider, log every email, get failure alerts. Bitcoin SMTP.
@@ -89,6 +89,13 @@ Email wordpress@kingsmtp.com or reach us on Telegram at @KingSMTPcom.
 
 
 == Changelog ==
+
+= 0.5.0 (2026-12-19) =
+* Tested with WordPress 7.2.
+* Fix: emails sent from WP-CLI (for example WP-Cron run from the command line) were not delivered.
+* Fix: removed PHP 8.2+ deprecation notices about dynamic properties.
+* Fix: removed the "class-phpmailer.php is deprecated" notice.
+* Fix: translations no longer load too early (notice in WordPress 6.7+).
 
 = 0.4.9 (2026-08-03) =
 * Fix: Reply-To header was not passed to the API, so replies went to the From address instead. Reply-To is now sent correctly.
